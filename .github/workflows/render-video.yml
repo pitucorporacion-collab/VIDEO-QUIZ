@@ -1,0 +1,43 @@
+name: Generar video MP4
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Renderizar VIDEO-QUIZ
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias del render
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libclang-dev nasm yasm ninja-build ffmpeg libx264-dev libx265-dev libopus-dev libvpx-dev libasound2-dev fonts-dejavu-core
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache de compilación
+        uses: Swatinem/rust-cache@v2
+
+      - name: Compilar y renderizar MP4
+        run: cargo run --release -- render -o video-quiz.mp4
+
+      - name: Verificar archivo de video
+        run: |
+          test -s video-quiz.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 video-quiz.mp4
+
+      - name: Publicar MP4 para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: VIDEO-QUIZ-MP4
+          path: video-quiz.mp4
+          if-no-files-found: error
+          retention-days: 30
