@@ -2,6 +2,12 @@ name: Generar video MP4
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "Cargo.toml"
+      - "src/**"
+      - "data/**"
+      - ".github/workflows/render-video.yml"
 
 permissions:
   contents: read
