@@ -253,6 +253,16 @@ function next(){
 function tick(){
  if(paused||phase==="end")return;
  remaining--;
+ if(phase==="intro"){
+  $("introCount").textContent="COMENZAMOS EN "+Math.max(remaining,0)+" SEGUNDOS";
+  setClock(Math.max(remaining,0),introSeconds);
+  if(remaining<=0){
+   $("intro").classList.remove("show");
+   phase="answer";remaining=answerSeconds;
+   draw();setClock(answerSeconds,answerSeconds);
+  }
+  return;
+ }
  if(phase==="answer"){setClock(Math.max(remaining,0),answerSeconds);if(remaining<=0)reveal();}
  else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){$("overlay").classList.remove("show");next();}}
 }
