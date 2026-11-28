@@ -1,0 +1,182 @@
+[
+  {
+    "question": "En la transmisión sincrónica cada carácter es precedido por información que indica el inicio de la transmisión del carácter y finaliza enviando información acerca de la finalización.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "En la transmisión sincrónica los datos se envían sincronizados en bloques; los bits de inicio y parada por carácter son propios de la transmisión asincrónica."
+  },
+  {
+    "question": "Una interfaz serie es aquella donde la información se transmite bit a bit, enviando solo los ceros.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "La transmisión serie envía los bits uno detrás de otro, tanto ceros como unos."
+  },
+  {
+    "question": "En la transmisión en paralelo los datos son enviados uno a uno, bit a bit, uno a continuación de otro de manera secuencial y por un único canal de transmisión.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "Esa es la descripción de la transmisión serie, no de la paralela."
+  },
+  {
+    "question": "El ancho de banda (BW) de una señal es el rango de ciclos contenidos en ella.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "El ancho de banda es el rango de frecuencias que ocupa una señal."
+  },
+  {
+    "question": "El modelo OSI de siete niveles proporciona guías para el desarrollo de arquitecturas universalmente compatibles, a nivel hardware y software.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "El modelo OSI es un marco de referencia de siete capas para la comunicación entre sistemas."
+  },
+  {
+    "question": "La compresión de datos permite aumentar la velocidad real de transferencia de datos manteniendo constante tanto la velocidad de modulación como la velocidad de transmisión.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Al reducir la cantidad de datos que deben enviarse, puede aumentar la velocidad efectiva de transferencia."
+  },
+  {
+    "question": "Se define período al desplazamiento máximo de una onda.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "El desplazamiento máximo es la amplitud; el período es el tiempo que tarda en completar un ciclo."
+  },
+  {
+    "question": "El protocolo es un conjunto de reglas que no regulan la comunicación entre dos sistemas, garantizando que la comunicación se lleve a cabo sin errores.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "Un protocolo sí establece y regula las reglas de comunicación."
+  },
+  {
+    "question": "Una señal periódica es aquella que repite un formato o patrón en el tiempo.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Una señal periódica repite su patrón a intervalos regulares."
+  },
+  {
+    "question": "La topología física indica el modo en el que la red está armada físicamente; tendremos en mente la configuración de los cables, las antenas y las computadoras.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "La topología física describe la disposición física de los dispositivos y medios de conexión."
+  },
+  {
+    "question": "El modelo OSI está compuesto de cuatro capas, cada una de ellas tiene sus propias especificaciones y un protocolo denominado técnicamente protocolo de capa.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "El modelo OSI está compuesto por siete capas, no cuatro."
+  },
+  {
+    "question": "La topología principal utilizada en una red inalámbrica es la topología Estrella.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "En redes inalámbricas de infraestructura, los dispositivos suelen conectarse a un punto de acceso central, formando una estrella."
+  },
+  {
+    "question": "La comunicación entre dos dispositivos puede ocurrir en tres modos de transmisión: simplex, semidúplex o full-dúplex.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Los tres modos clásicos son simplex, half-duplex (semidúplex) y full-duplex."
+  },
+  {
+    "question": "Los sistemas de telecomunicaciones, ya sean analógicos o digitales, transmiten señales periódicas.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "Las señales transmitidas pueden ser periódicas o aperiódicas."
+  },
+  {
+    "question": "El Sistema Centralizado es aquel en el que la potencia de tratamiento de la información se encuentra en un solo procesador.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "En un sistema centralizado, el procesamiento se concentra en un único sistema o procesador central."
+  },
+  {
+    "question": "Un Camino Lógico es una vía de comunicación realizada sobre un soporte material capaz de permitir la transmisión de la información, mediante la utilización de alguno de los parámetros físicos de dicho medio.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "La afirmación describe un camino o canal de comunicación físico."
+  },
+  {
+    "question": "Una señal analógica es una onda con saltos repentinos entre un valor y otro. Puede tener solo un número discreto de valores, a menudo 0 y 1.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanation": "La descripción corresponde a una señal digital; la analógica varía continuamente."
+  },
+  {
+    "question": "En una configuración de línea punto a punto, dos, y únicamente dos, dispositivos se conectan a través de un enlace dedicado.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Una conexión punto a punto une directamente dos dispositivos mediante un enlace dedicado."
+  },
+  {
+    "question": "La modulación de analógico a analógico se puede implementar usando modulación en amplitud (AM), modulación en frecuencia (FM) y modulación en fase (PM).",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "AM, FM y PM son técnicas de modulación analógica."
+  },
+  {
+    "question": "La tasa de bits (número de bits por segundo) y el intervalo de bit (duración de un bit) son términos que se usan para describir las señales digitales.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 0,
+    "explanation": "Ambos términos describen características temporales y de velocidad de las señales digitales."
+  }
+]
