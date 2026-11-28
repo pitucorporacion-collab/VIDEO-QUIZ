@@ -1,4 +1,5 @@
 name: Generar video MP4
+# Reintento con dependencias fframes-media 1.4.0 alineadas
 
 on:
   workflow_dispatch:
