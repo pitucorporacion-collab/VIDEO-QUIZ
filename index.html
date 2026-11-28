@@ -38,7 +38,7 @@
    </div>
   </div>
   <div class="footer"><span id="phase">TIEMPO PARA RESPONDER</span><div class="track"><span id="progress"></span></div><span id="index">01 / 01</span></div>
-  <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 25 SEGUNDOS</div></div>\n  <div class="overlay" id="overlay"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div>
+  <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 20 SEGUNDOS</div></div>\n  <div class="overlay" id="overlay"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div>
  </section>
  <div class="controls"><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
 </main>
@@ -228,7 +228,7 @@ const questions = [
   }
 ];
 const answerSeconds=20, gapSeconds=0, revealSeconds=5;
-const introSeconds=25; let q=0, phase="intro", remaining=introSeconds, paused=false, timerId=null, elapsed=0;
+const introSeconds=20; let q=0, phase="intro", remaining=introSeconds, paused=false, timerId=null, elapsed=0;
 const $=id=>document.getElementById(id);
 function draw(){
  const item=questions[q]; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
@@ -266,7 +266,7 @@ function tick(){
  if(phase==="answer"){setClock(Math.max(remaining,0),answerSeconds);if(remaining<=0)reveal();}
  else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){$("overlay").classList.remove("show");next();}}
 }
-function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds;paused=false;$("pause").textContent="Pausar";$("intro").classList.add("show");$("introCount").textContent="COMENZAMOS EN 25 SEGUNDOS";$("counter").textContent="INTRODUCCIÓN";$("phase").textContent="BIENVENIDOS";$("status").textContent="INTRODUCCIÓN";$("seconds").textContent="25";$("timer").style.setProperty("--progress","100%");document.querySelectorAll("#intro .pop-in").forEach(pop);timerId=setInterval(tick,1000);}
+function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds;paused=false;$("pause").textContent="Pausar";$("intro").classList.add("show");$("introCount").textContent="COMENZAMOS EN 25 SEGUNDOS";$("counter").textContent="INTRODUCCIÓN";$("phase").textContent="BIENVENIDOS";$("status").textContent="INTRODUCCIÓN";$("seconds").textContent="25";$("timer").style.setProperty("--progress","100%");timerId=setInterval(tick,1000);}
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
 $("restart").addEventListener("click",start);
 start();
