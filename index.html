@@ -38,7 +38,8 @@
    </div>
   </div>
   <div class="footer"><span id="phase">TIEMPO PARA RESPONDER</span><div class="track"><span id="progress"></span></div><span id="index">01 / 01</span></div>
-  <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 20 SEGUNDOS</div></div>\n  <div class="overlay" id="overlay"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div>
+  <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 20 SEGUNDOS</div></div>
+  <div class="overlay" id="overlay"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div>
  </section>
  <div class="controls"><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
 </main>
@@ -234,8 +235,9 @@ function draw(){
  const item=questions[q]; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
  $("question").textContent=item.question;
+ const questionEl=$("question");questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
  $("answers").innerHTML=item.options.map((v,i)=>'<div class="answer" data-i="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(v)+'</span></div>').join("");
- document.querySelectorAll(".answer").forEach((el,i)=>{el.style.animationDelay=(i*.08)+"s";el.classList.add("pop-in")}); $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
+ $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function setClock(n,total){$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",(n/total*100)+"%");}
