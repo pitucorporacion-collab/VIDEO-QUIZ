@@ -227,7 +227,7 @@ const questions = [
     "explanation": "Ambos términos describen características temporales y de velocidad de las señales digitales."
   }
 ];
-const answerSeconds=10, gapSeconds=10, revealSeconds=3;
+const answerSeconds=20, gapSeconds=0, revealSeconds=5;
 let q=0, phase="answer", remaining=answerSeconds, paused=false, timerId=null, elapsed=0;
 const $=id=>document.getElementById(id);
 function draw(){
@@ -242,7 +242,7 @@ function setClock(n,total){$("seconds").textContent=String(n).padStart(2,"0");$(
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct");else el.classList.add("dim")});
- $("result").textContent="RESPUESTA CORRECTA"; $("explanation").textContent=(String.fromCharCode(65+item.correct)+" · "+item.options[item.correct]+(item.explanation?" — "+item.explanation:""));
+ $("result").textContent=item.options[item.correct].toUpperCase(); $("explanation").textContent=item.explanation||"Respuesta correcta.";
  $("overlay").classList.add("show"); $("phase").textContent="RESPUESTA"; $("status").textContent="RESPUESTA REVELADA";
 }
 function next(){
@@ -254,8 +254,7 @@ function tick(){
  if(paused||phase==="end")return;
  remaining--;
  if(phase==="answer"){setClock(Math.max(remaining,0),answerSeconds);if(remaining<=0)reveal();}
- else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){phase="gap";remaining=gapSeconds;$("overlay").classList.remove("show");$("phase").textContent="PRÓXIMA PREGUNTA EN";$("status").textContent="PAUSA ENTRE PREGUNTAS";}}
- else if(phase==="gap"){setClock(Math.max(remaining,0),gapSeconds);if(remaining<=0)next();}
+ else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){$("overlay").classList.remove("show");next();}}
 }
 function start(){clearInterval(timerId);q=0;phase="answer";remaining=answerSeconds;paused=false;$("pause").textContent="Pausar";draw();setClock(answerSeconds,answerSeconds);timerId=setInterval(tick,1000);}
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":"REPRODUCCIÓN AUTOMÁTICA";});
