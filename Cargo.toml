@@ -5,5 +5,7 @@ edition = "2024"
 
 [dependencies]
 fframes = { version = "1.4", features = ["cli", "h264", "libav-agree-gpl", "build-portable"] }
+fframes-media = "=1.4.0"
+fframes-media-dir-macro = "=1.4.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
