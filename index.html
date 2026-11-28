@@ -244,7 +244,7 @@ function draw(){
  $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function setClock(n,total){$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",(n/total*100)+"%");}
+function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct");else el.classList.add("dim")});
@@ -272,7 +272,7 @@ function tick(){
  if(phase==="answer"){setClock(Math.max(remaining,0),answerSeconds);if(remaining<=0)reveal();}
  else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){$("overlay").classList.remove("show");next();}}
 }
-function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds;paused=false;$("pause").textContent="Pausar";$("intro").classList.add("show");$("introCount").textContent="COMENZAMOS EN 25 SEGUNDOS";$("counter").textContent="INTRODUCCIÓN";$("phase").textContent="BIENVENIDOS";$("status").textContent="INTRODUCCIÓN";$("seconds").textContent="07";$("timer").style.setProperty("--progress","100%");timerId=setInterval(tick,1000);}
+function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds;paused=false;$("pause").textContent="Pausar";$("intro").classList.add("show");$("introCount").textContent="COMENZAMOS EN 7 SEGUNDOS";$("counter").textContent="INTRODUCCIÓN";$("phase").textContent="BIENVENIDOS";$("status").textContent="INTRODUCCIÓN";$("seconds").textContent="07";$("timer").style.setProperty("--progress","100%");timerId=setInterval(tick,1000);}
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
 $("restart").addEventListener("click",start);
 start();
