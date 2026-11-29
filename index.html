@@ -74,12 +74,13 @@ body.programming .controls button{border-color:#fff09a;background:linear-gradien
 body.programming .top .brand span{color:#ffe66b!important}
 
 
-/* Ajuste de lectura: Programación Lógica tiene opciones extensas */
-body.programming .content{gap:12px;padding:10px 0}
-body.programming .question{font-size:clamp(18px,1.75vw,24px);line-height:1.14;min-height:94px;padding:14px 22px;letter-spacing:-.015em}
-body.programming .answers{gap:9px 12px}
-body.programming .answer{font-size:clamp(13px,1.2vw,16px);line-height:1.18;min-height:58px;padding:9px 12px;gap:10px;letter-spacing:0}
-body.programming .answer>span:last-child{min-width:0;overflow-wrap:anywhere}
+/* Distribución ampliada: las cinco opciones deben quedar siempre dentro del escenario */
+body.programming .stage{aspect-ratio:auto;height:auto;min-height:760px;overflow:visible;padding:30px clamp(24px,4vw,48px)}
+body.programming .content{flex:0 0 auto;gap:14px;padding:14px 0}
+body.programming .question{font-size:clamp(18px,1.7vw,23px);line-height:1.16;min-height:104px;padding:16px 24px;letter-spacing:-.01em}
+body.programming .answers{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(76px,auto);gap:12px 14px}
+body.programming .answer{min-width:0;font-size:clamp(14px,1.15vw,16px);line-height:1.22;min-height:76px;height:auto;padding:12px 14px;gap:10px;letter-spacing:0;align-items:center}
+body.programming .answer>span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 body.programming .letter{width:32px;height:32px;font-size:14px;flex:0 0 32px}
 body.programming .overlay{gap:clamp(8px,1.5vw,20px);padding:16px 3%}
 body.programming .overlay-copy{max-width:48%;min-width:0}
@@ -87,11 +88,11 @@ body.programming .overlay strong{font-size:clamp(24px,3vw,42px);line-height:1.05
 body.programming .overlay p{font-size:clamp(12px,1.2vw,16px);line-height:1.25;overflow-wrap:anywhere;margin:10px 0}
 body.programming .genio-reveal{width:min(46vw,580px);height:78%}
 @media(max-width:700px){
- body.programming .stage{min-height:650px;padding:14px}
- body.programming .content{gap:10px;padding:8px 0}
+ body.programming .stage{min-height:0;padding:16px;overflow:visible}
+ body.programming .content{gap:10px;padding:10px 0}
  body.programming .question{font-size:clamp(16px,4vw,20px);min-height:80px;padding:12px;line-height:1.12}
- body.programming .answers{grid-template-columns:1fr;gap:7px}
- body.programming .answer{font-size:clamp(12px,3.2vw,14px);min-height:44px;padding:7px 9px;line-height:1.15}
+ body.programming .answers{grid-template-columns:1fr;grid-auto-rows:minmax(58px,auto);gap:9px}
+ body.programming .answer{font-size:clamp(13px,3.2vw,15px);min-height:58px;height:auto;padding:10px 11px;line-height:1.2}
  body.programming .letter{width:28px;height:28px;flex-basis:28px;font-size:12px}
  body.programming .overlay{flex-direction:column;gap:2px;padding:9px}
  body.programming .overlay-copy{max-width:100%;flex:none}
