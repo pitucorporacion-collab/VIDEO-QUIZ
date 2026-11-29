@@ -7,12 +7,12 @@
 <style>
 :root{color-scheme:dark;--navy:#0f1d4a;--gold:#ffd000;--green:#18c964}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:clamp(10px,2vw,28px);font-family:Inter,Montserrat,ui-sans-serif,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#2868ed,#173da8 42%,#0d256e);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:0;background-image:radial-gradient(circle,#ffffff28 1px,transparent 1.8px),radial-gradient(circle,#8bd6ff22 2px,transparent 3px);background-size:95px 95px,155px 155px;animation:ambientDrift 38s linear infinite}
-body:after{opacity:.5;transform:rotate(18deg);animation-duration:54s}@keyframes ambientDrift{to{background-position:380px 190px,-250px 300px}}
+body:before,body:after{display:none}
 .app{position:relative;z-index:1;width:min(1280px,100%)}.top{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;padding:0 4px}.brand{font-weight:950;letter-spacing:.18em;font-size:clamp(11px,1vw,14px);color:#fff;text-shadow:0 2px 8px #06194b}.status{font-size:11px;font-weight:800;letter-spacing:.12em;color:#dbeaff}
 .stage{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:500px;overflow:hidden;border:2px solid #8acaff;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,#2768e8,#1744b7 48%,#102b7d);box-shadow:0 18px 0 #091847,0 30px 75px #06133e88;padding:clamp(24px,4vw,58px);display:flex;flex-direction:column;justify-content:space-between}
 .stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-linear-gradient(135deg,transparent 0 48px,#a8d9ff 49px 50px,transparent 51px 100px)}
 .stage:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:5;background:conic-gradient(from 0deg,transparent 0 285deg,#4da6ff22 315deg,#b9e7ff 340deg,#fff 350deg,#ffd000aa 356deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edgeSweep 2.7s linear infinite}@keyframes edgeSweep{to{transform:rotate(360deg)}}
+.spiral-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.7}.spiral-layer svg{position:absolute;width:145%;height:145%;left:-22.5%;top:-22.5%;overflow:visible;transform-origin:50% 50%;animation:spiralTurn 90s linear infinite}.spiral-layer path{fill:none;stroke:#b8e4ff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 13;filter:drop-shadow(0 0 5px #8acaffaa)}@keyframes spiralTurn{to{transform:rotate(360deg)}}
 .header,.content,.footer{position:relative;z-index:1}.header{display:flex;align-items:center;justify-content:space-between;gap:20px}.pill{background:linear-gradient(180deg,#ffe36a,#ffb900);color:#14234f;padding:11px 22px;border:2px solid #fff;border-radius:999px;font-weight:1000;letter-spacing:.06em;font-size:clamp(12px,1.4vw,17px);box-shadow:0 5px 0 #8d5900,0 8px 18px #07184766;animation:badgeFloat 3s ease-in-out infinite}@keyframes badgeFloat{50%{transform:translateY(-3px)}}
 .timer{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#22c55e var(--progress,100%),#ffffff35 0);position:relative;font-size:29px;font-weight:1000;font-variant-numeric:tabular-nums;filter:drop-shadow(0 5px 8px #07184788)}.timer:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#102d82;border:2px solid #b8e4ff}.timer span{position:relative}
 .content{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,30px);justify-content:center;flex:1;padding:24px 0}.question{border:4px solid var(--gold);border-radius:24px;background:#fff;color:var(--navy);min-height:150px;display:grid;place-items:center;text-align:center;padding:clamp(24px,4vw,54px);font-size:clamp(24px,3vw,43px);font-weight:950;line-height:1.17;letter-spacing:-.035em;box-shadow:0 9px 0 #091847,0 16px 28px #07184755;transform-origin:center}
@@ -31,6 +31,7 @@ body:after{opacity:.5;transform:rotate(18deg);animation-duration:54s}@keyframes 
 <main class="app">
  <div class="top"><div class="brand">VIDEO QUIZ <span style="color:#398fff">/</span> REPRODUCTOR</div><div class="status" id="status">REPRODUCCIÓN AUTOMÁTICA</div></div>
  <section class="stage" aria-live="polite">
+  <div class="spiral-layer" aria-hidden="true"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><path id="spiralPath" d=""></path></svg></div>
   <div class="header"><div class="pill" id="counter">PREGUNTA 01</div><div class="timer" id="timer" style="--progress:100%"><span id="seconds">05</span></div></div>
   <div class="content">
    <div class="question" id="question">¿En qué año se fundó la Secesión Vienesa?</div>
@@ -272,9 +273,20 @@ function tick(){
  if(phase==="answer"){setClock(Math.max(remaining,0),answerSeconds);if(remaining<=0)reveal();}
  else if(phase==="reveal"){setClock(Math.max(remaining,0),revealSeconds);if(remaining<=0){$("overlay").classList.remove("show");next();}}
 }
+function buildSpiral(){
+ const path=$("spiralPath"); if(!path)return;
+ const points=[]; const turns=4.25, steps=1800, cx=640, cy=360;
+ for(let i=0;i<=steps;i++){
+  const t=i/steps, angle=t*turns*Math.PI*2, radius=8+t*570;
+  const x=cx+Math.cos(angle)*radius, y=cy+Math.sin(angle)*radius;
+  points.push((i===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1));
+ }
+ path.setAttribute("d",points.join(" "));
+}
 function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds;paused=false;$("pause").textContent="Pausar";$("intro").classList.add("show");$("introCount").textContent="COMENZAMOS EN 7 SEGUNDOS";$("counter").textContent="INTRODUCCIÓN";$("phase").textContent="BIENVENIDOS";$("status").textContent="INTRODUCCIÓN";$("seconds").textContent="07";$("timer").style.setProperty("--progress","100%");timerId=setInterval(tick,1000);}
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
 $("restart").addEventListener("click",start);
+buildSpiral();
 start();
 </script>
 </body>
