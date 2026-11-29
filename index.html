@@ -25,12 +25,50 @@ body:before,body:after{display:none}
 .controls{display:flex;justify-content:center;gap:10px;margin-top:24px}.controls button{border:2px solid #8bd0ff;background:linear-gradient(180deg,#1c4bb4,#102c79);color:#fff;padding:11px 19px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #091847}.controls button:hover{border-color:#ffd000;transform:translateY(-1px)}
 @media(max-width:700px){body{padding:10px}.stage{min-height:560px;aspect-ratio:auto;padding:18px;border-radius:22px}.timer{width:62px;height:62px;font-size:24px}.answers{grid-template-columns:1fr;gap:13px}.answer{min-height:62px}.content{gap:19px;padding:18px 0}.question{min-height:150px}.footer{font-size:10px}.overlay{flex-direction:column;gap:4px;padding:14px}.overlay-copy{max-width:100%}.genio-reveal{height:55%;width:auto;max-width:80%;max-height:none}.overlay strong{font-size:calc(1.15 * clamp(30px,8vw,48px))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.selector{width:min(1100px,100%);margin:5vh auto 3vh;padding:clamp(24px,5vw,58px);border:2px solid #8acaff;border-radius:30px;background:linear-gradient(145deg,#132f83ee,#091847f5),url("background-tech.webp") center/cover;box-shadow:0 18px 0 #091847,0 30px 75px #06133e88;text-align:center}
+.selector-kicker{font-size:12px;font-weight:950;letter-spacing:.28em;color:#ffe36a}.selector h1{font-size:clamp(42px,7vw,78px);line-height:1;margin:16px 0;color:#fff;font-weight:1000;letter-spacing:-.05em;text-shadow:0 5px 0 #091847}.selector>p{color:#dbeaff;font-size:clamp(15px,2vw,20px);font-weight:700;margin:0 0 30px}
+.quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.quiz-card{min-height:170px;border:2px solid #8bd0ff;border-radius:20px;padding:22px;background:linear-gradient(145deg,#1c4bb4,#102c79);color:white;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;cursor:pointer;box-shadow:0 6px 0 #091847;transition:transform .2s,filter .2s}
+.quiz-card:hover{transform:translateY(-4px);filter:brightness(1.12)}.quiz-icon{font-size:26px}.quiz-name{font-size:clamp(17px,2vw,23px);font-weight:1000;line-height:1.15}.quiz-sub{font-size:11px;font-weight:900;letter-spacing:.12em;color:#dbeaff}.quiz-action{margin-top:auto;padding-top:12px;font-size:12px;font-weight:1000;letter-spacing:.12em;color:#ffe36a}
+.arch-card{background:linear-gradient(145deg,#c9283d,#751426);border-color:#ff9aa5}.arch-card .quiz-sub{color:#ffe0e3}.arch-card .quiz-action{color:#fff0a8}
+.future-card{min-height:80px;justify-content:center;background:#17264b99;border-color:#516184;box-shadow:none;cursor:default}.future-card .quiz-name{font-size:15px}.future-card .quiz-sub{color:#aebbd5}
+body.architecture{background:radial-gradient(ellipse at 50% 0%,#d83b4d,#861b2d 42%,#390b18)}
+body.architecture .stage{border-color:#ff9aa5;background:linear-gradient(rgba(95,8,25,.56),rgba(95,8,25,.56)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #330914,0 30px 75px #21050d88}
+body.architecture .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#ffc0c8 49px 50px,transparent 51px 100px)}
+body.architecture .spiral-layer path{stroke:#ffd5da;filter:drop-shadow(0 0 7px #ff9aa5) drop-shadow(0 0 15px #ff5068)}
+body.architecture .pill{background:linear-gradient(180deg,#ffe0a0,#ffad42);color:#54101d;box-shadow:0 5px 0 #8d3500,0 8px 18px #30061166}
+body.architecture .timer:before{background:#8d1c31;border-color:#ffc0c8}
+body.architecture .answer{border-color:#ff9aa5;background:linear-gradient(135deg,#c72e45,#751426);box-shadow:0 6px 0 #330914,0 10px 18px #21050d55}
+body.architecture .letter{background:linear-gradient(180deg,#ffe0a0,#ffad42);color:#54101d;box-shadow:0 3px 0 #8d3500}
+body.architecture .intro-overlay{background:radial-gradient(ellipse at 50% 35%,#d83b4d,#721629 70%)}
+body.architecture .intro-title{text-shadow:0 6px 0 #390b18,0 12px 28px #21050d;-webkit-text-stroke:1px #ffc0c8}
+body.architecture .overlay{background:#390b18ed}
+body.architecture .controls button{border-color:#ff9aa5;background:linear-gradient(180deg,#c72e45,#751426);box-shadow:0 4px 0 #330914}
+body.architecture .top .brand span{color:#ff9aa5!important}
+@media(max-width:700px){.selector{margin:2vh auto;padding:22px;border-radius:22px}.quiz-grid{grid-template-columns:1fr}.quiz-card{min-height:135px}.future-card{min-height:70px}}
+
 </style>
 </head>
 <body>
 <main class="app">
- <div class="top"><div class="brand">VIDEO QUIZ <span style="color:#398fff">/</span> REPRODUCTOR</div><div class="status" id="status">REPRODUCCIÓN AUTOMÁTICA</div></div>
- <section class="stage" aria-live="polite">
+ <div class="top" id="mainTop" style="display:none"><div class="brand">VIDEO QUIZ <span style="color:#398fff">/</span> REPRODUCTOR</div><div class="status" id="status">REPRODUCCIÓN AUTOMÁTICA</div></div>
+
+ <section class="selector" id="selector">
+  <div class="selector-kicker">PLATAFORMA DE ESTUDIO · TSAS</div>
+  <h1>QUIZ TSAS</h1>
+  <p>Elegí el parcial que querés practicar</p>
+  <div class="quiz-grid">
+   <button class="quiz-card tele-card" data-quiz="tele">
+    <span class="quiz-icon">◉</span><span class="quiz-name">TELEINFORMÁTICA</span><span class="quiz-sub">PARCIAL 1 · 20 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
+   </button>
+   <button class="quiz-card arch-card" data-quiz="architecture">
+    <span class="quiz-icon">⌘</span><span class="quiz-name">ARQUITECTURA DEL COMPUTADOR</span><span class="quiz-sub">PARCIAL 1 · 21 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
+   </button>
+   <div class="quiz-card future-card"><span class="quiz-name">PARCIAL 2</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 3</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 4</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 5</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 6</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 7</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 8</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 9</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 10</span><span class="quiz-sub">PRÓXIMAMENTE</span></div>
+  </div>
+ </section>
+ <section class="stage" id="quizStage" aria-live="polite">
   <div class="spiral-layer" aria-hidden="true"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><path id="spiralPath" d=""></path></svg></div>
   <div class="header"><div class="pill" id="counter">PREGUNTA 01</div><div class="timer" id="timer" style="--progress:100%"><span id="seconds">05</span></div></div>
   <div class="content">
@@ -46,12 +84,12 @@ body:before,body:after{display:none}
   <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 7 SEGUNDOS</div></div>
   <div class="overlay" id="overlay"><div class="overlay-copy"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div><img class="genio-reveal" src="genio-quiz.png" alt="Genio, el personaje del quiz"></div>
  </section>
- <div class="controls"><button id="soundToggle" aria-pressed="false">🔇 Activar sonido</button><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
+ <div class="controls" id="quizControls" style="display:none"><button id="soundToggle" aria-pressed="false">🔇 Activar sonido</button><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
 </main>
 <script>
 // Reemplazá este arreglo por las preguntas que me pases.
 // correct usa índices: 0=A, 1=B, 2=C, 3=D.
-const questions = [
+const teleinformaticsQuestions = [
   {
     "question": "En la transmisión sincrónica cada carácter es precedido por información que indica el inicio de la transmisión del carácter y finaliza enviando información acerca de la finalización.",
     "options": [
@@ -233,6 +271,32 @@ const questions = [
     "explanation": "Ambos términos describen características temporales y de velocidad de las señales digitales."
   }
 ];
+let questions = teleinformaticsQuestions;
+
+const architectureQuestions = [
+{question:"La codificación estándar IEEE 754",options:["¿No tiene representación para el número 0?","¿Permite representar caracteres alfanuméricos?","Permite representar números no enteros en punto flotante.","Solo permite representar números enteros positivos y negativos."],correct:2,explanation:"IEEE 754 representa números reales en punto flotante mediante signo, exponente y mantisa. También contempla valores especiales como cero, infinito y NaN."},
+{question:"¿Se consideran datos alfanuméricos a los caracteres que se utilizan en un texto escrito y comprenden letras, signos de puntuación, colores, sonidos y otros caracteres especiales? ¿Verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"Los datos alfanuméricos incluyen letras, números y símbolos. Los colores y sonidos son datos multimedia."},
+{question:"Un sistema de numeración posicional, el valor del dígito depende del símbolo que lo representa y de la posición relativa del mismo, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:0,explanation:"En un sistema posicional, el valor depende del símbolo y del lugar que ocupa. Cada posición representa una potencia de la base."},
+{question:"El código de Hamming es un código que solo permite detectar errores producidos durante la transmisión, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"El código de Hamming permite detectar y corregir errores. En su versión básica corrige un bit erróneo."},
+{question:"Los formatos MIDI almacenan:",options:["Sintetizadores","Instrucciones","Sonidos"],correct:1,explanation:"MIDI almacena instrucciones musicales, como notas, duración e intensidad. Un sintetizador las interpreta y genera el sonido."},
+{question:"Las principales desventajas de la tecnología CISC, Complex Instruction Set Computer, son:",options:["Menor consumo de energía, menor velocidad de la CPU, mayor complejidad de la CPU, mayor necesidad de refrigeración de la CPU, mayor inestabilidad del sistema operativo, etc.","Gran consumo de energía, mayor velocidad de la CPU, mayor complejidad de la CPU, menor necesidad de refrigeración de la CPU, mayor inestabilidad del sistema operativo, etc.","Gran consumo de energía, mayor velocidad de CPU, mayor complejidad de la CPU, mayor necesidad de refrigeración, mayor inestabilidad del sistema operativo, etc."],correct:2,explanation:"La opción C reúne las desventajas señaladas en el material: mayor consumo, complejidad y necesidad de refrigeración. La referencia a la velocidad es discutible, pero es la respuesta esperada."},
+{question:"Las principales desventajas de la tecnología RISC, Reduced Instruction Set Computer, son:",options:["Poca cantidad de instrucciones con mínima flexibilidad de programación, difícil programación, fácil de las operaciones multimedia, etc.","Poca cantidad de instrucciones con máxima flexibilidad de programación, difícil programación, difícil manejo de las operaciones multimedia, etc.","Poca cantidad de instrucciones con mínima flexibilidad de programación, difícil manejo de las operaciones multimedia."],correct:2,explanation:"RISC tiene pocas instrucciones simples: ofrece menor flexibilidad y puede dificultar las operaciones multimedia que requieren instrucciones especializadas."},
+{question:"La palabra nanotecnología se utiliza para definir a las ciencias y técnicas que se aplican al nivel de mini escala, es decir, que permiten trabajar y manipular las estructuras a nivel micrométrico y sus variantes, y nos llevaría a la posibilidad de fabricar materiales y máquinas a partir del reordenamiento de la materia. ¿Verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"La nanotecnología trabaja a escala nanométrica, a nivel de átomos y moléculas. La escala micrométrica es mil veces mayor."},
+{question:"¿Cuál de las siguientes características pertenece a la tercera generación de computadoras?",options:["La tecnología era de transistores.","La tecnología eran tubos del vacío.","La tecnología eran los circuitos integrados."],correct:2,explanation:"La tercera generación se basó en circuitos integrados, que redujeron el tamaño y el costo y aumentaron la velocidad y fiabilidad."},
+{question:"El concepto de codificación implica que un mensaje expresado en un alfabeto A se presenta cuando se debe expresarlo en otro alfabeto B distinto y se resuelve normalmente estableciendo una correspondencia biunívoca entre los símbolos del alfabeto A y el B, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:0,explanation:"Codificar es representar un mensaje de un alfabeto mediante los símbolos de otro. ASCII, por ejemplo, representa caracteres con secuencias de bits."},
+{question:"Los números, cualquiera sea, pueden ser representados utilizando diferentes sistemas de numeración. ¿En qué difieren unos de otros?",options:["En la posición.","En la existencia del número 0.","En la base."],correct:2,explanation:"Los sistemas posicionales se diferencian por su base: el decimal es base 10 y el binario es base 2."},
+{question:"Las principales ventajas de la tecnología CISC, Complex Instruction Set Computer, son:",options:["Gran cantidad de instrucciones con amplia flexibilidad de programación, fácil programación, difícil manejo de las operaciones multimedia, etc.","Poca cantidad de instrucciones con amplia flexibilidad de programación, fácil manejo de las operaciones multimedia, etc.","Gran cantidad de instrucciones con amplia flexibilidad de programación, fácil manejo de las operaciones multimedia, etc."],correct:2,explanation:"CISC ofrece un conjunto amplio de instrucciones, flexibilidad y facilidad para realizar operaciones complejas y multimedia."},
+{question:"La tecnología RISC, Reduce Instruction Set Computer, se utiliza principalmente con sistemas operativos:",options:["Unix","Linux","Windows"],correct:0,explanation:"Históricamente, RISC se utilizó en estaciones de trabajo y servidores con sistemas Unix, como Solaris, AIX y HP-UX."},
+{question:"¿Quién descubrió la nanotecnología?",options:["Richard Feynman","Niels Bohr","John von Neumann"],correct:0,explanation:"Richard Feynman es considerado precursor de la nanotecnología por su conferencia de 1959 sobre la manipulación de la materia átomo por átomo."},
+{question:"¿Cuál es el método que se utiliza para realizar la conversión de número de en base 10 decimal a un número en base 2 binaria?",options:["El de multiplicación sucesiva por 10.","El de multiplicación sucesiva por 2.","El de división sucesiva por 2.","El de división sucesiva por 10."],correct:2,explanation:"Para convertir un entero decimal a binario se divide sucesivamente por 2 y se leen los restos de abajo hacia arriba."},
+{question:"¿El formato CDA es un formato de archivo de audio? ¿Verdadero o falso?",options:["Verdadero","Falso"],correct:0,explanation:"CDA identifica las pistas de un CD de audio. No contiene el sonido directamente, sino una referencia a los datos del disco."},
+{question:"Las principales ventajas de la tecnología RISC, Reduce Instruction Set Computer, son:",options:["Mayor consumo de energía, menor velocidad de CPU, mayor complejidad de la CPU, mayor necesidad de refrigeración de la CPU, menor estabilidad del sistema operativo, etc.","Poco consumo de energía, mayor velocidad de la CPU, menor complejidad de la CPU, menor necesidad de refrigeración de la CPU, mayor estabilidad del sistema operativo, etc.","Poco consumo de energía, mayor velocidad de la CPU, menor complejidad de la CPU, menor necesidad de refrigeración de la CPU, menor estabilidad del sistema operativo, etc."],correct:1,explanation:"RISC utiliza instrucciones simples, lo que favorece menor consumo, menor complejidad, menos calor y mayor velocidad, según el planteamiento del material."},
+{question:"¿La representación de imágenes basada en mapas de vectores es adecuada para imágenes reales tipo pintura o fotografía? ¿Verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"Las imágenes vectoriales sirven para logotipos y diagramas. Las fotografías y pinturas se representan mejor con mapas de bits, formados por píxeles."},
+{question:"En la tercera generación aparecieron las computadoras personales, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"Las computadoras personales surgieron principalmente en la cuarta generación, con el desarrollo del microprocesador."},
+{question:"Los formatos OGG almacenan imágenes basadas en mapas de vectores, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:1,explanation:"OGG es un contenedor de audio y video. Las imágenes vectoriales utilizan formatos como SVG, AI o EPS."},
+{question:"Un sistema de numeración se entiende como un conjunto de símbolos y reglas que permiten construir cualquier número válido, ¿verdadero o falso?",options:["Verdadero","Falso"],correct:0,explanation:"Un sistema de numeración reúne símbolos y reglas para representar números, como los dígitos del sistema decimal o los del binario."}
+];
+
 const answerSeconds=20, gapSeconds=0, revealSeconds=4;
 const introSeconds=7; let q=0, phase="intro", remaining=introSeconds, paused=false, timerId=null, elapsed=0;
 const $=id=>document.getElementById(id);
@@ -324,7 +388,30 @@ function start(){clearInterval(timerId);q=0;phase="intro";remaining=introSeconds
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
 $("restart").addEventListener("click",start);
 buildSpiral();
-start();
+
+function chooseQuiz(which){
+ clearInterval(timerId);
+ document.body.classList.toggle("architecture",which==="architecture");
+ $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
+ if(which==="architecture"){
+  questions=architectureQuestions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#ff9aa5">/</span> ARQUITECTURA';
+  $("intro").querySelector(".intro-kicker").textContent="ARQUITECTURA DEL COMPUTADOR · PRIMER PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>ARQUITECTURA!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 21 PREGUNTAS?";
+ }else{
+  questions=teleinformaticsQuestions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#398fff">/</span> TELEINFORMÁTICA';
+  $("intro").querySelector(".intro-kicker").textContent="TELEINFORMÁTICA · PRIMER PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>TELEINFORMÁTICA!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?";
+ }
+ start();
+}
+document.querySelectorAll("[data-quiz]").forEach(btn=>btn.addEventListener("click",()=>chooseQuiz(btn.dataset.quiz)));
+
+$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";
+
 </script>
 </body>
 </html>
