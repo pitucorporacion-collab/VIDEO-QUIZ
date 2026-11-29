@@ -290,7 +290,7 @@ function reveal(){
 }
 function next(){
  q++;
- if(q>=questions.length){phase="end";sound("end");$("overlay").classList.add("show");$("result").textContent="FIN DEL QUIZ";$("result").classList.remove("true-result","false-result");$("explanation").textContent="Has llegado al final."; $("phase").textContent="FINALIZADO";$("status").textContent="REPRODUCCIÓN FINALIZADA";setClock(0,1);return;}
+ if(q>=questions.length){phase="end";sound("end");$("overlay").classList.add("show");$("result").textContent="FIN DEL QUIZ";$("result").classList.remove("true-result","false-result");$("explanation").textContent="¡¿CUÁNTAS PUDISTE RESPONDER?! Seguinos para más trivias de Técnico Superior en Sistemas."; $("phase").textContent="FINALIZADO";$("status").textContent="REPRODUCCIÓN FINALIZADA";setClock(0,1);return;}
  phase="answer";remaining=answerSeconds;draw();
 }
 function tick(){
