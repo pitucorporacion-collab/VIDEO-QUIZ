@@ -28,6 +28,23 @@ impl QuizVideo {
     }
 }
 
+fn make_spiral_path() -> String {
+    let mut path = String::new();
+    let turns = 4.2_f32;
+    let max_radius = 1180.0_f32;
+    let steps = 1600;
+    for i in 0..=steps {
+        let t = i as f32 / steps as f32;
+        let angle = t * turns * std::f32::consts::TAU;
+        let radius = 18.0 + t * max_radius;
+        let x = 960.0 + angle.cos() * radius;
+        let y = 540.0 + angle.sin() * radius;
+        if i == 0 { path.push_str(&format!("M {x:.1} {y:.1}")); }
+        else { path.push_str(&format!(" L {x:.1} {y:.1}")); }
+    }
+    path
+}
+
 fn wrap_text(input: &str, max_chars: usize, max_lines: usize) -> Vec<String> {
     let mut lines = Vec::new();
     let mut current = String::new();
@@ -107,6 +124,8 @@ impl Video for QuizVideo {
         } else { remaining / QUESTION_SECONDS };
         let pulse = 1.0 + (time * 2.1).sin() * 0.006;
         let drift = (time * 0.35).sin() * 26.0;
+        let spiral_path = make_spiral_path();
+        let spiral_rotation = (time * 0.35) % 360.0;
 
         fframes::svgr!(
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"
@@ -123,14 +142,9 @@ impl Video for QuizVideo {
                     </linearGradient>
                 </defs>
                 <rect width="1920" height="1080" fill="url(#bg)"/>
-                <g opacity="0.14" fill="#b8e4ff">
-                    <circle cx={150.0 + drift} cy="140" r="5"/>
-                    <circle cx="390" cy={790.0 - drift} r="4"/>
-                    <circle cx="1690" cy={170.0 + drift} r="6"/>
-                    <circle cx={1510.0 - drift} cy="880" r="4"/>
-                    <circle cx="920" cy={80.0 + drift} r="3"/>
-                    <circle cx="260" cy="950" r="3"/>
-                    <circle cx="1780" cy="690" r="5"/>
+                <g transform={format!("rotate({spiral_rotation:.2} 960 540)")} fill="none">
+                    <path d={spiral_path.clone()} stroke="#8acaff" stroke-width="34" opacity="0.055" stroke-linecap="round"/>
+                    <path d={spiral_path} stroke="#b8e4ff" stroke-width="5" opacity="0.22" stroke-linecap="round"/>
                 </g>
                 <rect x="62" y="48" width="1796" height="984" rx="34" fill="none" stroke="#8acaff" stroke-width="4"/>
                 <text x="100" y="112" fill="#ffffff" font-family="DejaVu Sans" font-size="25" font-weight="900" letter-spacing="5">VIDEO QUIZ</text>
