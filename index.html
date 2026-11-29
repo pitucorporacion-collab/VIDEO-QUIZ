@@ -24,6 +24,30 @@ body:before,body:after{display:none}
 .overlay{position:absolute;inset:0;z-index:3;background:#091847eF;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(12px,3vw,42px);text-align:center;padding:24px 5%;opacity:0;pointer-events:none;transition:opacity .3s}.overlay.show{opacity:1}.overlay-copy{max-width:44%;display:flex;flex-direction:column;align-items:center}.overlay strong{font-size:calc(1.15 * clamp(36px,5.5vw,72px));letter-spacing:-.04em;color:#ffe36a;text-shadow:0 5px 0 #7d4e00,0 0 30px #ffd00066}.overlay strong.true-result{color:#22e477;text-shadow:0 5px 0 #07552c,0 0 30px #18c96488}.overlay strong.false-result{color:#ff626f;text-shadow:0 5px 0 #7f1020,0 0 30px #ef444488}.overlay p{color:#fff;font-size:calc(1.15 * clamp(15px,1.8vw,21px));font-weight:700;max-width:650px;line-height:1.4}.genio-reveal{display:block;width:min(52vw,680px);height:84%;max-height:none;object-fit:contain;align-self:center;filter:drop-shadow(0 5px 12px #0008)}
 .controls{display:flex;justify-content:center;gap:10px;margin-top:24px}.controls button{border:2px solid #8bd0ff;background:linear-gradient(180deg,#1c4bb4,#102c79);color:#fff;padding:11px 19px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #091847}.controls button:hover{border-color:#ffd000;transform:translateY(-1px)}
 @media(max-width:700px){body{padding:10px}.stage{min-height:560px;aspect-ratio:auto;padding:18px;border-radius:22px}.timer{width:62px;height:62px;font-size:24px}.answers{grid-template-columns:1fr;gap:13px}.answer{min-height:62px}.content{gap:19px;padding:18px 0}.question{min-height:150px}.footer{font-size:10px}.overlay{flex-direction:column;gap:4px;padding:14px}.overlay-copy{max-width:100%}.genio-reveal{height:55%;width:auto;max-width:80%;max-height:none}.overlay strong{font-size:calc(1.15 * clamp(30px,8vw,48px))}}
+
+/* Ajustes de lectura para las preguntas extensas de Arquitectura */
+body.architecture .question.long-question{
+ font-size:clamp(17px,2vw,28px);
+ line-height:1.13;
+ padding:clamp(14px,2.2vw,30px);
+ min-height:130px;
+ letter-spacing:-.02em;
+}
+body.architecture .overlay.long-reveal .overlay-copy{max-width:54%;flex:1;min-width:0}
+body.architecture .overlay.long-reveal p{
+ font-size:clamp(12px,1.25vw,16px);
+ line-height:1.28;
+ max-width:100%;
+ overflow-wrap:anywhere;
+ margin-top:12px;
+}
+@media(max-width:700px){
+ body.architecture .question.long-question{font-size:clamp(16px,4.1vw,22px);padding:14px;line-height:1.12}
+ body.architecture .overlay.long-reveal{gap:2px;padding:10px}
+ body.architecture .overlay.long-reveal .overlay-copy{max-width:100%;flex:none}
+ body.architecture .overlay.long-reveal p{font-size:clamp(11px,3.2vw,14px);line-height:1.2;margin:7px 0}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 .selector{width:min(1100px,100%);margin:5vh auto 3vh;padding:clamp(24px,5vw,58px);border:2px solid #8acaff;border-radius:30px;background:linear-gradient(145deg,#132f83ee,#091847f5),url("background-tech.webp") center/cover;box-shadow:0 18px 0 #091847,0 30px 75px #06133e88;text-align:center}
@@ -338,7 +362,7 @@ function draw(){
  const item=questions[q]; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
  $("question").textContent=item.question;
- const questionEl=$("question");questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
+ const questionEl=$("question");questionEl.classList.toggle("long-question",document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
  $("answers").innerHTML=item.options.map((v,i)=>'<div class="answer" data-i="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(v)+'</span></div>').join("");
  $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
@@ -346,6 +370,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
+ $("overlay").classList.toggle("long-reveal",document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q));
  const truth=String(item.options[item.correct]).trim().toLowerCase()==="verdadero";
  sound(truth?"true":"false");
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct",truth?"true-answer":"false-answer");else el.classList.add("dim")});
