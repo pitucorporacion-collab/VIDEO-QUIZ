@@ -46,7 +46,7 @@ body:before,body:after{display:none}
   <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 7 SEGUNDOS</div></div>
   <div class="overlay" id="overlay"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div>
  </section>
- <div class="controls"><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
+ <div class="controls"><button id="soundToggle" aria-pressed="false">🔇 Activar sonido</button><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
 </main>
 <script>
 // Reemplazá este arreglo por las preguntas que me pases.
@@ -236,6 +236,38 @@ const questions = [
 const answerSeconds=20, gapSeconds=0, revealSeconds=4;
 const introSeconds=7; let q=0, phase="intro", remaining=introSeconds, paused=false, timerId=null, elapsed=0;
 const $=id=>document.getElementById(id);
+let audioEnabled=false, audioContext=null;
+function tone(freq, duration=0.22, delay=0, volume=0.045){
+ if(!audioEnabled)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  audioContext=audioContext||new Ctx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+  const now=audioContext.currentTime+delay;
+  osc.type="sine";osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(volume,now+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start(now);osc.stop(now+duration+0.03);
+ }catch(e){}
+}
+function sound(kind){
+ if(!audioEnabled)return;
+ if(kind==="tick")tone(660,.09,0,.018);
+ if(kind==="start"){tone(523,.35,0,.035);tone(659,.42,.13,.03);}
+ if(kind==="correct"){tone(659,.32,0,.035);tone(784,.42,.16,.03);tone(988,.55,.34,.025);}
+ if(kind==="wrong"){tone(392,.38,0,.025);tone(330,.45,.18,.02);}
+ if(kind==="end"){tone(523,.5,0,.03);tone(659,.5,.2,.03);tone(784,.75,.4,.03);}
+}
+$("soundToggle").addEventListener("click",()=>{
+ audioEnabled=!audioEnabled;
+ $("soundToggle").textContent=audioEnabled?"🔊 Sonido activado":"🔇 Activar sonido";
+ $("soundToggle").setAttribute("aria-pressed",String(audioEnabled));
+ if(audioEnabled)sound("start");
+});
 function draw(){
  const item=questions[q]; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
@@ -248,18 +280,20 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
+ sound(item.correct===0||item.correct===1||item.correct===2||item.correct===3?"correct":"wrong");
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct");else el.classList.add("dim")});
  $("result").textContent=item.options[item.correct].toUpperCase(); $("explanation").textContent=item.explanation||"Respuesta correcta.";
  $("overlay").classList.add("show"); $("phase").textContent="RESPUESTA"; $("status").textContent="RESPUESTA REVELADA";
 }
 function next(){
  q++;
- if(q>=questions.length){phase="end";$("overlay").classList.add("show");$("result").textContent="FIN DEL QUIZ";$("explanation").textContent="Has llegado al final."; $("phase").textContent="FINALIZADO";$("status").textContent="REPRODUCCIÓN FINALIZADA";setClock(0,1);return;}
+ if(q>=questions.length){phase="end";sound("end");$("overlay").classList.add("show");$("result").textContent="FIN DEL QUIZ";$("explanation").textContent="Has llegado al final."; $("phase").textContent="FINALIZADO";$("status").textContent="REPRODUCCIÓN FINALIZADA";setClock(0,1);return;}
  phase="answer";remaining=answerSeconds;draw();
 }
 function tick(){
  if(paused||phase==="end")return;
  remaining--;
+ if(phase==="answer"&&remaining<=5&&remaining>0)sound("tick");
  if(phase==="intro"){
   $("introCount").textContent="COMENZAMOS EN "+Math.max(remaining,0)+" SEGUNDOS";
   setClock(Math.max(remaining,0),introSeconds);
