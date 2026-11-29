@@ -280,7 +280,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
- sound(item.correct===0||item.correct===1||item.correct===2||item.correct===3?"correct":"wrong");
+ sound("correct");
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct");else el.classList.add("dim")});
  $("result").textContent=item.options[item.correct].toUpperCase(); $("explanation").textContent=item.explanation||"Respuesta correcta.";
  $("overlay").classList.add("show"); $("phase").textContent="RESPUESTA"; $("status").textContent="RESPUESTA REVELADA";
