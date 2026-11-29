@@ -56,7 +56,23 @@ body.architecture .overlay.long-reveal p{
 .quiz-card{min-height:170px;border:2px solid #8bd0ff;border-radius:20px;padding:22px;background:linear-gradient(145deg,#1c4bb4,#102c79);color:white;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;cursor:pointer;box-shadow:0 6px 0 #091847;transition:transform .2s,filter .2s}
 .quiz-card:hover{transform:translateY(-4px);filter:brightness(1.12)}.quiz-icon{font-size:26px}.quiz-name{font-size:clamp(17px,2vw,23px);font-weight:1000;line-height:1.15}.quiz-sub{font-size:11px;font-weight:900;letter-spacing:.12em;color:#dbeaff}.quiz-action{margin-top:auto;padding-top:12px;font-size:12px;font-weight:1000;letter-spacing:.12em;color:#ffe36a}
 .arch-card{background:linear-gradient(145deg,#c9283d,#751426);border-color:#ff9aa5}.arch-card .quiz-sub{color:#ffe0e3}.arch-card .quiz-action{color:#fff0a8}
+.programming-card{background:linear-gradient(145deg,#e9c900,#a87900);border-color:#fff09a;color:#302400}.programming-card .quiz-sub{color:#fff7ce}.programming-card .quiz-action{color:#fff9d6}
 .future-card{min-height:80px;justify-content:center;background:#17264b99;border-color:#516184;box-shadow:none;cursor:default}.future-card .quiz-name{font-size:15px}.future-card .quiz-sub{color:#aebbd5}
+
+body.programming{background:radial-gradient(ellipse at 50% 0%,#f5d83c,#b78b00 42%,#594000)}
+body.programming .stage{border-color:#fff09a;background:linear-gradient(rgba(100,75,0,.58),rgba(100,75,0,.58)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #493500,0 30px 75px #30200088}
+body.programming .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#fff2a8 49px 50px,transparent 51px 100px)}
+body.programming .spiral-layer path{stroke:#fff4a8;filter:drop-shadow(0 0 7px #ffe66b) drop-shadow(0 0 15px #d6a900)}
+body.programming .pill{background:linear-gradient(180deg,#fff3a0,#e6b900);color:#493500;box-shadow:0 5px 0 #8b6500,0 8px 18px #30200066}
+body.programming .timer:before{background:#806000;border-color:#fff2a8}
+body.programming .answer{border-color:#fff09a;background:linear-gradient(135deg,#bd9200,#765800);box-shadow:0 6px 0 #493500,0 10px 18px #30200055}
+body.programming .letter{background:linear-gradient(180deg,#fff3a0,#e6b900);color:#493500;box-shadow:0 3px 0 #8b6500}
+body.programming .intro-overlay{background:radial-gradient(ellipse at 50% 35%,#f1d43c,#806000 70%)}
+body.programming .intro-title{text-shadow:0 6px 0 #493500,0 12px 28px #302000;-webkit-text-stroke:1px #fff2a8}
+body.programming .overlay{background:#493500ed}
+body.programming .controls button{border-color:#fff09a;background:linear-gradient(180deg,#bd9200,#765800);box-shadow:0 4px 0 #493500}
+body.programming .top .brand span{color:#ffe66b!important}
+
 body.architecture{background:radial-gradient(ellipse at 50% 0%,#d83b4d,#861b2d 42%,#390b18)}
 body.architecture .stage{border-color:#ff9aa5;background:linear-gradient(rgba(95,8,25,.56),rgba(95,8,25,.56)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #330914,0 30px 75px #21050d88}
 body.architecture .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#ffc0c8 49px 50px,transparent 51px 100px)}
@@ -89,6 +105,7 @@ body.architecture .top .brand span{color:#ff9aa5!important}
    <button class="quiz-card arch-card" data-quiz="architecture">
     <span class="quiz-icon">⌘</span><span class="quiz-name">ARQUITECTURA DEL COMPUTADOR</span><span class="quiz-sub">PARCIAL 1 · 21 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
    </button>
+   <button class="quiz-card programming-card" data-quiz="programming"><span class="quiz-icon">⌨</span><span class="quiz-name">PROGRAMACIÓN LÓGICA</span><span class="quiz-sub">PARCIAL 1 · 20 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
    <div class="quiz-card future-card"><span class="quiz-name">PARCIAL 2</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 3</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 4</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 5</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 6</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 7</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 8</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 9</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 10</span><span class="quiz-sub">PRÓXIMAMENTE</span></div>
   </div>
  </section>
@@ -441,8 +458,15 @@ buildSpiral();
 function chooseQuiz(which){
  clearInterval(timerId);
  document.body.classList.toggle("architecture",which==="architecture");
+ document.body.classList.toggle("programming",which==="programming");
  $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
- if(which==="architecture"){
+ if(which==="programming"){
+  questions=programmingQuestions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#ffe66b">/</span> PROGRAMACIÓN LÓGICA';
+  $("intro").querySelector(".intro-kicker").textContent="PROGRAMACIÓN LÓGICA · PRIMER PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>PROGRAMACIÓN!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?";
+ }else if(which==="architecture"){
   questions=architectureQuestions;
   document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#ff9aa5">/</span> ARQUITECTURA';
   $("intro").querySelector(".intro-kicker").textContent="ARQUITECTURA DEL COMPUTADOR · PRIMER PARCIAL";
