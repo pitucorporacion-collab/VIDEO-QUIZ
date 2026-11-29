@@ -390,7 +390,7 @@ const programmingQuestions = [
 {question:"Analizando el código:\nPara i <- 1 Hasta 10 Hacer\n  i <- i + 2\n  Mostrar i\nFinPara\n¿qué principio de las buenas prácticas de programación se está vulnerando?",options:["Se modifica manualmente el índice dentro del ciclo, alterando el conteo automático y pudiendo generar resultados inesperados.","Se impide determinar la longitud de un arreglo.","Mostrar dentro de un ciclo bloquea los canales de comunicación del hardware.","El contador empieza en 1 y no en 0.","No se declara Con Paso y el procesador avanza exponencialmente."],correct:0,explanation:"No se recomienda modificar dentro del Para la variable que controla el ciclo: el propio bucle administra su avance."}
 ];
 
-const answerSeconds=20, gapSeconds=0, revealSeconds=4;
+let answerSeconds=20; const gapSeconds=0, revealSeconds=4;
 const introSeconds=7; let q=0, phase="intro", remaining=introSeconds, paused=false, timerId=null, elapsed=0;
 const $=id=>document.getElementById(id);
 let audioEnabled=false, audioContext=null;
@@ -485,6 +485,7 @@ buildSpiral();
 
 function chooseQuiz(which){
  clearInterval(timerId);
+ answerSeconds=which==="programming"?30:20;
  document.body.classList.toggle("architecture",which==="architecture");
  document.body.classList.toggle("programming",which==="programming");
  $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
