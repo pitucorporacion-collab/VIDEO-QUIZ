@@ -73,6 +73,33 @@ body.programming .overlay{background:#493500ed}
 body.programming .controls button{border-color:#fff09a;background:linear-gradient(180deg,#bd9200,#765800);box-shadow:0 4px 0 #493500}
 body.programming .top .brand span{color:#ffe66b!important}
 
+
+/* Ajuste de lectura: Programación Lógica tiene opciones extensas */
+body.programming .content{gap:12px;padding:10px 0}
+body.programming .question{font-size:clamp(18px,1.75vw,24px);line-height:1.14;min-height:94px;padding:14px 22px;letter-spacing:-.015em}
+body.programming .answers{gap:9px 12px}
+body.programming .answer{font-size:clamp(13px,1.2vw,16px);line-height:1.18;min-height:58px;padding:9px 12px;gap:10px;letter-spacing:0}
+body.programming .answer>span:last-child{min-width:0;overflow-wrap:anywhere}
+body.programming .letter{width:32px;height:32px;font-size:14px;flex:0 0 32px}
+body.programming .overlay{gap:clamp(8px,1.5vw,20px);padding:16px 3%}
+body.programming .overlay-copy{max-width:48%;min-width:0}
+body.programming .overlay strong{font-size:clamp(24px,3vw,42px);line-height:1.05}
+body.programming .overlay p{font-size:clamp(12px,1.2vw,16px);line-height:1.25;overflow-wrap:anywhere;margin:10px 0}
+body.programming .genio-reveal{width:min(46vw,580px);height:78%}
+@media(max-width:700px){
+ body.programming .stage{min-height:650px;padding:14px}
+ body.programming .content{gap:10px;padding:8px 0}
+ body.programming .question{font-size:clamp(16px,4vw,20px);min-height:80px;padding:12px;line-height:1.12}
+ body.programming .answers{grid-template-columns:1fr;gap:7px}
+ body.programming .answer{font-size:clamp(12px,3.2vw,14px);min-height:44px;padding:7px 9px;line-height:1.15}
+ body.programming .letter{width:28px;height:28px;flex-basis:28px;font-size:12px}
+ body.programming .overlay{flex-direction:column;gap:2px;padding:9px}
+ body.programming .overlay-copy{max-width:100%;flex:none}
+ body.programming .overlay strong{font-size:clamp(23px,7vw,34px)}
+ body.programming .overlay p{font-size:clamp(11px,3vw,13px);line-height:1.15;margin:5px 0}
+ body.programming .genio-reveal{height:38%;width:auto;max-width:62%}
+}
+
 body.architecture{background:radial-gradient(ellipse at 50% 0%,#d83b4d,#861b2d 42%,#390b18)}
 body.architecture .stage{border-color:#ff9aa5;background:linear-gradient(rgba(95,8,25,.56),rgba(95,8,25,.56)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #330914,0 30px 75px #21050d88}
 body.architecture .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#ffc0c8 49px 50px,transparent 51px 100px)}
