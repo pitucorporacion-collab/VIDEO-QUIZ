@@ -152,6 +152,33 @@ body.architecture2 .top .brand span{color:#ffc27d!important}
  body.architecture2 .overlay p{font-size:clamp(11px,3vw,13px);line-height:1.15;margin:5px 0}
  body.architecture2 .genio-reveal{height:38%;width:auto;max-width:62%}
 }
+
+/* Teleinformática · Parcial 2: identidad celeste */
+.tele2-card{background:linear-gradient(145deg,#55d8f5,#087fae);border-color:#b8f1ff}
+.tele2-card .quiz-sub{color:#e5fbff}.tele2-card .quiz-action{color:#e4fbff}
+body.tele2{background:radial-gradient(ellipse at 50% 0%,#55d8f5,#087fae 43%,#063b64)}
+body.tele2 .stage{border-color:#a8edff;background:linear-gradient(rgba(0,53,83,.55),rgba(0,53,83,.55)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #063653,0 30px 75px #031e3388}
+body.tele2 .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#b9f2ff 49px 50px,transparent 51px 100px)}
+body.tele2 .spiral-layer path{stroke:#d5f8ff;filter:drop-shadow(0 0 7px #79e4ff) drop-shadow(0 0 15px #19b9e8)}
+body.tele2 .pill{background:linear-gradient(180deg,#d9f8ff,#74dcf5);color:#063653;box-shadow:0 5px 0 #087fae,0 8px 18px #031e3366}
+body.tele2 .timer:before{background:#087fae;border-color:#b9f2ff}
+body.tele2 .answer{border-color:#a8edff;background:linear-gradient(135deg,#169ecb,#075d8b);box-shadow:0 6px 0 #063653,0 10px 18px #031e3355}
+body.tele2 .letter{background:linear-gradient(180deg,#d9f8ff,#74dcf5);color:#063653;box-shadow:0 3px 0 #087fae}
+body.tele2 .intro-overlay{background:radial-gradient(ellipse at 50% 35%,#55d8f5,#07527d 70%)}
+body.tele2 .intro-title{text-shadow:0 6px 0 #063b64,0 12px 28px #031e33;-webkit-text-stroke:1px #b9f2ff}
+body.tele2 .overlay{background:#043451ed}
+body.tele2 .controls button{border-color:#a8edff;background:linear-gradient(180deg,#169ecb,#075d8b);box-shadow:0 4px 0 #063653}
+body.tele2 .top .brand span{color:#8beaff!important}
+body.tele2 .question.long-question{font-size:clamp(19px,2.1vw,29px);line-height:1.15;padding:18px 24px}
+body.tele2 .overlay.long-reveal .overlay-copy{max-width:54%;flex:1;min-width:0}
+body.tele2 .overlay.long-reveal p{font-size:clamp(12px,1.25vw,16px);line-height:1.28;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body.tele2 .question.long-question{font-size:clamp(16px,4vw,20px);padding:12px;line-height:1.12}
+ body.tele2 .overlay.long-reveal{gap:2px;padding:10px}
+ body.tele2 .overlay.long-reveal .overlay-copy{max-width:100%;flex:none}
+ body.tele2 .overlay.long-reveal p{font-size:clamp(11px,3.2vw,14px);line-height:1.2;margin:7px 0}
+}
+
 @media(max-width:700px){.selector{margin:2vh auto;padding:22px;border-radius:22px}.quiz-grid{grid-template-columns:1fr}.quiz-card{min-height:135px}.future-card{min-height:70px}}
 
 </style>
@@ -167,6 +194,9 @@ body.architecture2 .top .brand span{color:#ffc27d!important}
   <div class="quiz-grid">
    <button class="quiz-card tele-card" data-quiz="tele">
     <span class="quiz-icon">◉</span><span class="quiz-name">TELEINFORMÁTICA</span><span class="quiz-sub">PARCIAL 1 · 20 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
+   </button>
+   <button class="quiz-card tele2-card" data-quiz="tele2">
+    <span class="quiz-icon">◉</span><span class="quiz-name">TELEINFORMÁTICA</span><span class="quiz-sub">PARCIAL 2 · 10 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
    </button>
    <button class="quiz-card arch-card" data-quiz="architecture">
     <span class="quiz-icon">⌘</span><span class="quiz-name">ARQUITECTURA DEL COMPUTADOR</span><span class="quiz-sub">PARCIAL 1 · 21 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
@@ -409,6 +439,20 @@ const architectureQuestions = [
 
 
 
+
+const teleinformatics2Questions = [
+{question:"¿Qué fenómeno físico limita la calidad de señal en cables coaxiales a largas distancias?",options:["Interferencia digital.","Efecto Doppler.","Dispersión espectral.","Atenuación."],correct:3,explanation:"La atenuación reduce la potencia de la señal a medida que se propaga por el cable, y se vuelve más significativa a largas distancias."},
+{question:"En una antena, ¿a qué hace referencia el término ancho de haz?",options:["A la variación de la polarización.","Al ángulo donde se alcanza la potencia máxima.","A la longitud del dipolo irradiante.","Al ángulo donde la potencia cae a la mitad del máximo."],correct:3,explanation:"El ancho de haz suele medirse entre los puntos de media potencia, donde la intensidad cae a la mitad del máximo (-3 dB)."},
+{question:"¿Cuál de los siguientes cables sería más adecuado para evitar interferencias externas en un entorno industrial con mucho ruido electromagnético?",options:["Cable par trenzado blindado STP.","Cable multipar sin aislamiento.","Cable coaxial.","Cable par trenzado no blindado, UTP."],correct:0,explanation:"El blindaje del cable STP ayuda a reducir la influencia de interferencias electromagnéticas externas."},
+{question:"¿Qué función cumple el reflector en una antena Yagi-UDA?",options:["Amplificar la señal en el foco.","Aumenta la impedancia del sistema.","Evita que la señal se propague hacia atrás.","Rechaza las ondas verticales."],correct:2,explanation:"El reflector se coloca detrás del elemento excitado y ayuda a reducir la radiación hacia atrás, favoreciendo la directividad hacia adelante."},
+{question:"¿Cuál fue uno de los principales desafíos técnicos para implementar la transmisión óptica según los primeros estudios teóricos?",options:["La absorción excesiva de luz por parte de las fibras.","El elevado costo del amoníaco.","La longitud de onda inestable del láser.","La baja intensidad de las luminosas."],correct:0,explanation:"La atenuación y absorción de la luz en los materiales de las primeras fibras ópticas dificultaban transmitir señales a grandes distancias."},
+{question:"¿Qué tipo de fibra óptica permite transmitir a mayor distancia con menor distorsión?",options:["Multimodo de índice gradual.","Monomodo.","Fibra de plástico.","Multimodo de índice discreto."],correct:1,explanation:"La fibra monomodo transmite un único modo de propagación, lo que reduce la dispersión modal y permite mayores distancias."},
+{question:"¿Cuál es la impedancia característica típica del cable coaxial RG58?",options:["100 ohmios.","50 ohmios.","25 ohmios.","75 ohmios."],correct:1,explanation:"El cable coaxial RG58 tiene una impedancia característica nominal de 50 ohmios."},
+{question:"¿Cuál de las siguientes afirmaciones sobre los medios de transmisión es correcta?",options:["Las fibras plásticas se usan para largas distancias.","Las fibras ópticas son más propensas a interferencias que el cobre.","Las señales eléctricas ofrecen mayor velocidad que las ópticas.","La fibra óptica transmite mediante variaciones de luz."],correct:3,explanation:"La fibra óptica transporta información mediante señales luminosas que varían de acuerdo con los datos transmitidos."},
+{question:"¿Cuál de las siguientes afirmaciones sobre los dipolos es verdadera?",options:["Son exclusivamente antenas de alta ganancia.","Solo pueden operar en polarización vertical.","Requieren obligatoriamente un reflector de señal.","Sirven como base para construir otras antenas."],correct:3,explanation:"El dipolo es una antena básica que sirve como elemento de referencia y como base para construir otros diseños, como antenas Yagi."},
+{question:"¿Qué ventaja aporta el trenzado de los hilos en un cable UTP?",options:["Permite ahorrar material.","Reduce la interferencia entre pares cercanos.","Mejora el color del aislamiento.","Aumenta el voltaje soportado."],correct:1,explanation:"El trenzado ayuda a cancelar interferencias electromagnéticas y reduce la diafonía entre pares del cable."}
+];
+
 const architecture2Questions = [
 {question:"¿Cuál de las siguientes afirmaciones es verdadera sobre la memoria ROM? ",options:["Ninguna de las anteriores.","Puede escribirse varias veces.","Borra con luz ultravioleta.","Puede alterarse con electricidad."],correct:0,explanation:"La ROM convencional conserva la información y no se borra mediante luz ultravioleta ni se reprograma eléctricamente como una EPROM o EEPROM."},
 {question:"¿Cuál de las siguientes afirmaciones sobre tiempo de acceso es verdadera?",options:["Representa el tiempo promedio de lectura y escritura.","Se calcula como la diferencia entre escritura y lectura.","Es el tiempo que tarda la CPU en reiniciarse.","Es igual al tiempo de ciclo siempre."],correct:0,explanation:"El tiempo de acceso expresa cuánto tarda la memoria en completar una operación de lectura o escritura; no es el tiempo de reinicio de la CPU ni equivale siempre al tiempo de ciclo."},
@@ -492,7 +536,7 @@ function draw(){
  $("nextQuestion").disabled=q>=questions.length-1; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
  $("question").textContent=item.question;
- const questionEl=$("question");questionEl.classList.toggle("long-question",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)));questionEl.classList.toggle("smaller-question",document.body.classList.contains("architecture")&&[5,6,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
+ const questionEl=$("question");questionEl.classList.toggle("long-question",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q))||(document.body.classList.contains("tele2")&&[1,2,4].includes(q)));questionEl.classList.toggle("smaller-question",document.body.classList.contains("architecture")&&[5,6,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
  $("answers").innerHTML=item.options.map((v,i)=>'<div class="answer" data-i="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(v)+'</span></div>').join("");
  $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
@@ -500,7 +544,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
- $("overlay").classList.toggle("long-reveal",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)));
+ $("overlay").classList.toggle("long-reveal",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q))||(document.body.classList.contains("tele2")&&[1,2,4].includes(q)));
  const truth=String(item.options[item.correct]).trim().toLowerCase()==="verdadero";
  sound(truth?"true":"false");
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct",truth?"true-answer":"false-answer");else el.classList.add("dim")});
@@ -549,7 +593,7 @@ function navigateQuestion(direction){
  $("phase").textContent="TIEMPO PARA RESPONDER";$("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
  draw();setClock(answerSeconds,answerSeconds);
 }
-$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
+$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming","tele2");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
 $("previousQuestion").addEventListener("click",()=>navigateQuestion(-1));
 $("nextQuestion").addEventListener("click",()=>navigateQuestion(1));
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
@@ -561,9 +605,16 @@ function chooseQuiz(which){
  answerSeconds=which==="programming"?30:20;
  document.body.classList.toggle("architecture",which==="architecture");
  document.body.classList.toggle("architecture2",which==="architecture2");
+ document.body.classList.toggle("tele2",which==="tele2");
  document.body.classList.toggle("programming",which==="programming");
  $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
- if(which==="programming"){
+ if(which==="tele2"){
+  questions=teleinformatics2Questions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#8beaff">/</span> TELEINFORMÁTICA · PARCIAL 2';
+  $("intro").querySelector(".intro-kicker").textContent="TELEINFORMÁTICA · SEGUNDO PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>TELEINFORMÁTICA!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE SEGUNDO EXAMEN PARCIAL DE 10 PREGUNTAS?";
+ }else if(which==="programming"){
   questions=programmingQuestions;
   document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#ffe66b">/</span> PROGRAMACIÓN LÓGICA';
   $("intro").querySelector(".intro-kicker").textContent="PROGRAMACIÓN LÓGICA · PRIMER PARCIAL";
