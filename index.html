@@ -179,6 +179,32 @@ body.tele2 .overlay.long-reveal p{font-size:clamp(12px,1.25vw,16px);line-height:
  body.tele2 .overlay.long-reveal p{font-size:clamp(11px,3.2vw,14px);line-height:1.2;margin:7px 0}
 }
 
+/* Sistemas Operativos · Parcial 2: identidad verde lima */
+.os2-card{background:linear-gradient(145deg,#d8f76b,#83b91d);border-color:#efffae;color:#233900}
+.os2-card .quiz-sub,.os2-card .quiz-action{color:#f7ffdc}
+body.os2{background:radial-gradient(ellipse at 50% 0%,#d8f76b,#83b91d 43%,#405e0b)}
+body.os2 .stage{border-color:#efffae;background:linear-gradient(rgba(54,75,0,.58),rgba(54,75,0,.58)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #405e0b,0 30px 75px #1d2a0588}
+body.os2 .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#efffae 49px 50px,transparent 51px 100px)}
+body.os2 .spiral-layer path{stroke:#f2ffc4;filter:drop-shadow(0 0 7px #d8f76b) drop-shadow(0 0 15px #a6d52a)}
+body.os2 .pill{background:linear-gradient(180deg,#f4ffd6,#d8f76b);color:#344900;box-shadow:0 5px 0 #83b91d,0 8px 18px #1d2a0566}
+body.os2 .timer:before{background:#83b91d;border-color:#efffae}
+body.os2 .answer{border-color:#efffae;background:linear-gradient(135deg,#a6cf31,#648d13);box-shadow:0 6px 0 #405e0b,0 10px 18px #1d2a0555}
+body.os2 .letter{background:linear-gradient(180deg,#f4ffd6,#d8f76b);color:#344900;box-shadow:0 3px 0 #83b91d}
+body.os2 .intro-overlay{background:radial-gradient(ellipse at 50% 35%,#d8f76b,#526f12 70%)}
+body.os2 .intro-title{text-shadow:0 6px 0 #405e0b,0 12px 28px #1d2a05;-webkit-text-stroke:1px #efffae}
+body.os2 .overlay{background:#394d0bed}
+body.os2 .controls button{border-color:#efffae;background:linear-gradient(180deg,#a6cf31,#648d13);box-shadow:0 4px 0 #405e0b}
+body.os2 .top .brand span{color:#d7ff70!important}
+body.os2 .question.long-question{font-size:clamp(18px,2vw,27px);line-height:1.14;padding:16px 22px}
+body.os2 .overlay.long-reveal .overlay-copy{max-width:58%;flex:1;min-width:0}
+body.os2 .overlay.long-reveal p{font-size:clamp(11px,1.15vw,15px);line-height:1.22;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body.os2 .question.long-question{font-size:clamp(15px,3.8vw,19px);padding:10px;line-height:1.1}
+ body.os2 .overlay.long-reveal{gap:2px;padding:9px}
+ body.os2 .overlay.long-reveal .overlay-copy{max-width:100%;flex:none}
+ body.os2 .overlay.long-reveal p{font-size:clamp(10px,3vw,13px);line-height:1.16;margin:6px 0}
+}
+
 /* Sistemas Operativos · Parcial 1: identidad verde */
 .os1-card{background:linear-gradient(145deg,#35d878,#087b45);border-color:#a5f4c3}
 .os1-card .quiz-sub,.os1-card .quiz-action{color:#e5ffed}
@@ -231,6 +257,7 @@ body.os1 .overlay.long-reveal p{font-size:clamp(11px,1.15vw,15px);line-height:1.
     <span class="quiz-icon">▣</span><span class="quiz-name">ARQUITECTURA DEL COMPUTADOR</span><span class="quiz-sub">PARCIAL 2 · 14 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
    </button>
    <button class="quiz-card programming-card" data-quiz="programming"><span class="quiz-icon">⌨</span><span class="quiz-name">PROGRAMACIÓN LÓGICA</span><span class="quiz-sub">PARCIAL 1 · 20 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
+   <button class="quiz-card os2-card" data-quiz="os2"><span class="quiz-icon">▤</span><span class="quiz-name">SISTEMAS OPERATIVOS</span><span class="quiz-sub">PARCIAL 2 · 13 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
    <button class="quiz-card os1-card" data-quiz="os1"><span class="quiz-icon">▤</span><span class="quiz-name">SISTEMAS OPERATIVOS</span><span class="quiz-sub">PARCIAL 1 · 18 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
    <div class="quiz-card future-card"><span class="quiz-name">PARCIAL 2</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 3</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 4</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 5</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 6</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 7</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 8</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 9</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 10</span><span class="quiz-sub">PRÓXIMAMENTE</span></div>
   </div>
@@ -480,6 +507,22 @@ const teleinformatics2Questions = [
 {question:"¿Qué ventaja aporta el trenzado de los hilos en un cable UTP?",options:["Permite ahorrar material.","Reduce la interferencia entre pares cercanos.","Mejora el color del aislamiento.","Aumenta el voltaje soportado."],correct:1,explanation:"El trenzado ayuda a cancelar interferencias electromagnéticas y reduce la diafonía entre pares del cable."}
 ];
 
+const operatingSystems2Questions = [
+{question:"El algoritmo de sustitución óptimo se basa en:",options:["Aplicar el algoritmo FIFO con prioridad.","Reemplazar la página menos referenciada hasta el momento.","Evitar las páginas más nuevas.","Simular el futuro para elegir la página que no se usará en más tiempo."],correct:3,explanation:"El algoritmo óptimo (OPT o MIN) reemplaza la página que tardará más en volver a ser referenciada. Minimiza los fallos de página para una cadena dada, pero no puede implementarse en la práctica porque requiere conocer las referencias futuras. Se usa como referencia para evaluar algoritmos como LRU o FIFO. A describe FIFO; B se parece a LFU; C no es un algoritmo estándar."},
+{question:"¿Qué elemento es exclusivo del sistema de archivos con nodos-i?",options:["Directorios almacenados en memoria secundaria.","Almacenamiento de nombres de archivos directamente.","Atributos guardados en cada bloque.","Referencias a múltiples niveles para grandes archivos."],correct:3,explanation:"En los sistemas con nodos-i, cada archivo tiene un nodo que guarda atributos y punteros a bloques. Para archivos grandes se usan punteros indirectos simples, dobles y triples. Los directorios en disco son comunes; los nombres se asocian al número de nodo-i y los atributos no se repiten en cada bloque."},
+{question:"¿Cuál es una ventaja principal de la paginación frente a la gestión con particiones contiguas?",options:["Obliga a usar segmentación.","Permite evitar la fragmentación interna.","Permite que los procesos utilicen memoria dispersa.","Permite ejecutar procesos más rápidamente."],correct:2,explanation:"La paginación divide el espacio de direcciones en páginas que pueden ubicarse en marcos físicos no contiguos. Así elimina la fragmentación externa y evita necesitar un único hueco contiguo. No elimina la fragmentación interna: la última página puede quedar parcialmente vacía."},
+{question:"¿Qué define a un nombre de ruta absoluto en sistemas jerárquicos?",options:["Representa la ruta completa desde la raíz.","Siempre inicia desde el directorio actual.","Solo se aplica a archivos ejecutables.","Su primer carácter no puede ser un separador."],correct:0,explanation:"Una ruta absoluta indica la ubicación desde el directorio raíz y no depende del directorio actual. En UNIX/Linux comienza con /; en Windows puede comenzar con la unidad, por ejemplo C:\\Windows\\notepad.exe. La ruta relativa, en cambio, parte del directorio actual."},
+{question:"¿Cuál de las siguientes afirmaciones es verdadera sobre la fragmentación en memoria?",options:["Ninguna de las anteriores.","Solo existe fragmentación si se usa reubicación estática.","La fragmentación externa ocurre dentro de las particiones.","La fragmentación interna puede evitarse con bloques de tamaño variable."],correct:3,explanation:"La fragmentación interna aparece cuando el bloque asignado es mayor que la memoria solicitada. Con bloques de tamaño variable ajustados a cada pedido puede evitarse ese desperdicio interno, aunque puede aparecer fragmentación externa: huecos libres entre bloques."},
+{question:"¿Qué afirmación es correcta sobre la organización en pila?",options:["Permite una estructura fija de registros.","Es eficiente para búsquedas aleatorias.","Acumula datos en orden de llegada sin estructura fija.","Obliga al uso de campos clave únicos."],correct:2,explanation:"En la organización en pila (pile), los registros se guardan en el orden en que llegan, sin formato fijo ni clave de ordenamiento. Agregar datos es rápido, pero buscar suele requerir recorrer todo el archivo."},
+{question:"¿Por qué la asignación contigua es adecuada para los CD-ROMs?",options:["Porque los tamaños de archivos son predecibles y fijos.","Porque se puede modificar durante su uso.","Porque soporta escritura directa.","Porque evita la fragmentación interna."],correct:0,explanation:"El CD-ROM se graba una vez y luego es de solo lectura. Como el tamaño final de los archivos se conoce al grabarlo, pueden ubicarse en bloques contiguos sin necesidad de ampliarlos o eliminarlos posteriormente."},
+{question:"¿Qué afirmación es verdadera sobre el acceso aleatorio a archivos?",options:["Requiere que el sistema lea todos los registros en orden.","Es ideal para medios de almacenamiento en cinta.","Solo es posible en sistemas sin tabla de archivos.","Permite leer bytes en cualquier orden, especificando la posición."],correct:3,explanation:"El acceso aleatorio o directo permite leer o escribir en cualquier posición del archivo sin recorrer lo anterior, mediante una posición indicada o una operación como seek (lseek en UNIX). Las cintas, en cambio, son medios típicamente secuenciales."},
+{question:"El trasiego o thrashing se produce cuando:",options:["Se liberan varios bloques de memoria al mismo tiempo.","Todos los procesos se ejecutan desde el disco.","Se intercambian procesos constantemente sin darles tiempo de ejecución útil.","Un proceso bloquea a todos los demás indefinidamente."],correct:2,explanation:"El thrashing ocurre cuando el sistema dedica más tiempo a paginar o intercambiar que a ejecutar instrucciones útiles. Los fallos de página constantes provocan un uso intensivo del disco y una fuerte caída del rendimiento."},
+{question:"En el esquema más simple de gestión de memoria, ¿qué característica es cierta?",options:["El sistema operativo protege al usuario de errores lógicos.","Hay un monitor residente controlando interrupciones.","La memoria se divide automáticamente en bloques dinámicos.","El usuario tiene control total sobre toda la memoria."],correct:3,explanation:"En el esquema simple de monoprogramación, un único programa de usuario ocupa la memoria disponible, salvo la parte reservada al sistema operativo. No hay protección entre procesos, por lo que el usuario tiene gran control y también responsabilidad sobre el uso de la memoria."},
+{question:"¿Cuál es una característica del sistema de directorios de un solo nivel?",options:["Es más simple y rápido para búsquedas.","Es común en sistemas multiusuario.","Utiliza tablas hash para organizar archivos.","Permite jerarquías anidadas infinitas."],correct:0,explanation:"En un directorio de un solo nivel todos los archivos están en un único directorio, sin subdirectorios. Es sencillo de implementar y recorrer, pero exige nombres únicos y resulta poco práctico para muchos usuarios."},
+{question:"¿Qué es un fallo de página?",options:["Cuando la página solicitada no se encuentra en memoria física.","Cuando se accede a una dirección dentro del límite del segmento.","Cuando el marco referenciado está en uso por otro proceso.","Cuando el bit de referencia está en 1."],correct:0,explanation:"Un fallo de página ocurre cuando un proceso referencia una página que no está cargada en memoria física. El sistema operativo la busca en disco, la carga en un marco, actualiza la tabla de páginas y reanuda la instrucción."},
+{question:"¿Qué afirmación sobre las extensiones de archivo es cierta?",options:["Todos los sistemas operativos interpretan igual las extensiones.","UNIX obliga a usar extensiones como .txt o .c.","Solo los sistemas Windows hacen uso real de las extensiones.","Ninguna de las anteriores."],correct:3,explanation:"Los sistemas operativos no tratan las extensiones de la misma manera. Windows las usa para asociar archivos con aplicaciones, mientras que UNIX/Linux no las exige y las considera convenciones opcionales. Por eso ninguna de las tres primeras afirmaciones es correcta."}
+];
+
 const operatingSystems1Questions = [
 {question:"¿Qué función realiza el sistema operativo en el control de acceso a archivos?",options:["Protege el acceso no autorizado a archivos.","Comprime archivos para ahorrar espacio de almacenamiento.","Facilita la creación de nuevos archivos."],correct:0,explanation:"El sistema operativo controla quién puede leer, escribir o ejecutar cada archivo mediante permisos, ACL y autenticación. Comprimir archivos y crear archivos son tareas distintas del control de acceso."},
 {question:"¿Cuál es una función principal de un sistema operativo?",options:["Gestionar el hardware.","Crear programas utilitarios.","Escribir programas de aplicación."],correct:0,explanation:"El sistema operativo administra procesador, memoria, dispositivos de entrada y salida y almacenamiento, asignando esos recursos a las aplicaciones."},
@@ -641,7 +684,7 @@ function navigateQuestion(direction){
  $("phase").textContent="TIEMPO PARA RESPONDER";$("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
  draw();setClock(answerSeconds,answerSeconds);
 }
-$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming","tele2","os1");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
+$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming","tele2","os1","os2");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
 $("previousQuestion").addEventListener("click",()=>navigateQuestion(-1));
 $("nextQuestion").addEventListener("click",()=>navigateQuestion(1));
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
@@ -655,9 +698,16 @@ function chooseQuiz(which){
  document.body.classList.toggle("architecture2",which==="architecture2");
  document.body.classList.toggle("tele2",which==="tele2");
  document.body.classList.toggle("os1",which==="os1");
+ document.body.classList.toggle("os2",which==="os2");
  document.body.classList.toggle("programming",which==="programming");
  $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
- if(which==="os1"){
+ if(which==="os2"){
+  questions=operatingSystems2Questions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#d7ff70">/</span> SISTEMAS OPERATIVOS · PARCIAL 2';
+  $("intro").querySelector(".intro-kicker").textContent="SISTEMAS OPERATIVOS · SEGUNDO PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>SISTEMAS OPERATIVOS!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE SEGUNDO EXAMEN PARCIAL DE 13 PREGUNTAS?";
+ }else if(which==="os1"){
   questions=operatingSystems1Questions;
   document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#8df0a5">/</span> SISTEMAS OPERATIVOS · PARCIAL 1';
   $("intro").querySelector(".intro-kicker").textContent="SISTEMAS OPERATIVOS · PRIMER PARCIAL";
