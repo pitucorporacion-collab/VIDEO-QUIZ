@@ -179,6 +179,32 @@ body.tele2 .overlay.long-reveal p{font-size:clamp(12px,1.25vw,16px);line-height:
  body.tele2 .overlay.long-reveal p{font-size:clamp(11px,3.2vw,14px);line-height:1.2;margin:7px 0}
 }
 
+/* Sistemas Operativos · Parcial 1: identidad verde */
+.os1-card{background:linear-gradient(145deg,#35d878,#087b45);border-color:#a5f4c3}
+.os1-card .quiz-sub,.os1-card .quiz-action{color:#e5ffed}
+body.os1{background:radial-gradient(ellipse at 50% 0%,#35d878,#087b45 43%,#063d29)}
+body.os1 .stage{border-color:#a5f4c3;background:linear-gradient(rgba(0,55,32,.58),rgba(0,55,32,.58)),url("background-tech.webp") center/cover no-repeat;box-shadow:0 18px 0 #063d29,0 30px 75px #031e3388}
+body.os1 .stage:before{background:repeating-linear-gradient(135deg,transparent 0 48px,#b7f7cc 49px 50px,transparent 51px 100px)}
+body.os1 .spiral-layer path{stroke:#d5ffe2;filter:drop-shadow(0 0 7px #79efa5) drop-shadow(0 0 15px #19c96b)}
+body.os1 .pill{background:linear-gradient(180deg,#e0ffeb,#83e9a8);color:#063d29;box-shadow:0 5px 0 #087b45,0 8px 18px #031e3366}
+body.os1 .timer:before{background:#087b45;border-color:#b7f7cc}
+body.os1 .answer{border-color:#a5f4c3;background:linear-gradient(135deg,#20ad60,#075d37);box-shadow:0 6px 0 #063d29,0 10px 18px #031e3355}
+body.os1 .letter{background:linear-gradient(180deg,#e0ffeb,#83e9a8);color:#063d29;box-shadow:0 3px 0 #087b45}
+body.os1 .intro-overlay{background:radial-gradient(ellipse at 50% 35%,#35d878,#075333 70%)}
+body.os1 .intro-title{text-shadow:0 6px 0 #063d29,0 12px 28px #031e33;-webkit-text-stroke:1px #b7f7cc}
+body.os1 .overlay{background:#043b27ed}
+body.os1 .controls button{border-color:#a5f4c3;background:linear-gradient(180deg,#20ad60,#075d37);box-shadow:0 4px 0 #063d29}
+body.os1 .top .brand span{color:#8df0a5!important}
+body.os1 .question.long-question{font-size:clamp(18px,2vw,27px);line-height:1.14;padding:16px 22px}
+body.os1 .overlay.long-reveal .overlay-copy{max-width:58%;flex:1;min-width:0}
+body.os1 .overlay.long-reveal p{font-size:clamp(11px,1.15vw,15px);line-height:1.22;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body.os1 .question.long-question{font-size:clamp(15px,3.8vw,19px);padding:10px;line-height:1.1}
+ body.os1 .overlay.long-reveal{gap:2px;padding:9px}
+ body.os1 .overlay.long-reveal .overlay-copy{max-width:100%;flex:none}
+ body.os1 .overlay.long-reveal p{font-size:clamp(10px,3vw,13px);line-height:1.16;margin:6px 0}
+}
+
 @media(max-width:700px){.selector{margin:2vh auto;padding:22px;border-radius:22px}.quiz-grid{grid-template-columns:1fr}.quiz-card{min-height:135px}.future-card{min-height:70px}}
 
 </style>
@@ -205,6 +231,7 @@ body.tele2 .overlay.long-reveal p{font-size:clamp(12px,1.25vw,16px);line-height:
     <span class="quiz-icon">▣</span><span class="quiz-name">ARQUITECTURA DEL COMPUTADOR</span><span class="quiz-sub">PARCIAL 2 · 14 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span>
    </button>
    <button class="quiz-card programming-card" data-quiz="programming"><span class="quiz-icon">⌨</span><span class="quiz-name">PROGRAMACIÓN LÓGICA</span><span class="quiz-sub">PARCIAL 1 · 20 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
+   <button class="quiz-card os1-card" data-quiz="os1"><span class="quiz-icon">▤</span><span class="quiz-name">SISTEMAS OPERATIVOS</span><span class="quiz-sub">PARCIAL 1 · 18 PREGUNTAS</span><span class="quiz-action">INICIAR QUIZ →</span></button>
    <div class="quiz-card future-card"><span class="quiz-name">PARCIAL 2</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 3</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 4</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 5</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 6</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 7</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 8</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 9</span><span class="quiz-sub">PRÓXIMAMENTE</span></div><div class="quiz-card future-card"><span class="quiz-name">PARCIAL 10</span><span class="quiz-sub">PRÓXIMAMENTE</span></div>
   </div>
  </section>
@@ -453,6 +480,27 @@ const teleinformatics2Questions = [
 {question:"¿Qué ventaja aporta el trenzado de los hilos en un cable UTP?",options:["Permite ahorrar material.","Reduce la interferencia entre pares cercanos.","Mejora el color del aislamiento.","Aumenta el voltaje soportado."],correct:1,explanation:"El trenzado ayuda a cancelar interferencias electromagnéticas y reduce la diafonía entre pares del cable."}
 ];
 
+const operatingSystems1Questions = [
+{question:"¿Qué función realiza el sistema operativo en el control de acceso a archivos?",options:["Protege el acceso no autorizado a archivos.","Comprime archivos para ahorrar espacio de almacenamiento.","Facilita la creación de nuevos archivos."],correct:0,explanation:"El sistema operativo controla quién puede leer, escribir o ejecutar cada archivo mediante permisos, ACL y autenticación. Comprimir archivos y crear archivos son tareas distintas del control de acceso."},
+{question:"¿Cuál es una función principal de un sistema operativo?",options:["Gestionar el hardware.","Crear programas utilitarios.","Escribir programas de aplicación."],correct:0,explanation:"El sistema operativo administra procesador, memoria, dispositivos de entrada y salida y almacenamiento, asignando esos recursos a las aplicaciones."},
+{question:"¿Cuál es una desventaja de la estructura monolítica en los sistemas operativos?",options:["Dificultad en la reconfiguración y actualización.","Facilita la sustitución y verificación de componentes.","Mayor seguridad y protección de datos."],correct:0,explanation:"En una estructura monolítica los componentes están muy integrados y dependen entre sí. Modificar una parte puede afectar al resto y dificultar las actualizaciones."},
+{question:"¿Por qué se utilizan las barreras en la sincronización de procesos?",options:["Para bloquear procesos hasta que otros finalizan.","Para prevenir condiciones de carrera.","Para dividir procesos en fases y sincronizar su progreso."],correct:2,explanation:"Una barrera hace que cada proceso o hilo espere hasta que todos lleguen al mismo punto; entonces continúan juntos a la siguiente fase."},
+{question:"¿Cuál es la diferencia fundamental entre un programa y un proceso?",options:["Un programa es una entidad que no utiliza recursos del sistema operativo, mientras que un proceso sí.","Un programa es una entidad estática, mientras que un proceso es una entidad dinámica que utiliza recursos del sistema operativo.","Un programa es una entidad dinámica, mientras que un proceso es estático."],correct:1,explanation:"Un programa es un conjunto de instrucciones almacenado; un proceso es ese programa en ejecución, con estado, memoria, registros y recursos asignados."},
+{question:"¿Qué método de evaluación se basa en determinar las distribuciones características del sistema, como las distribuciones de las ráfagas de CPU y E/S?",options:["Implementaciones.","Modelo de colas.","Simulaciones."],correct:1,explanation:"Los modelos de colas utilizan distribuciones y tasas de llegada para calcular métricas como utilización de CPU, rendimiento, longitud de colas y tiempos de espera."},
+{question:"¿Cuál de los siguientes no es una razón común para la ejecución concurrente de procesos?",options:["Compartir información.","Acelerar los cálculos.","Minimizar la modularidad."],correct:2,explanation:"La concurrencia puede facilitar el intercambio de información y acelerar cálculos. También suele aumentar la modularidad, no minimizarla."},
+{question:"¿Qué información se almacena en el bloque de control de proceso (PCB)?",options:["Imagen binaria del programa.","Identificador de proceso (PID), estado de la CPU e información de control del proceso.","Estado inicial del programa."],correct:1,explanation:"El PCB guarda datos para gestionar y reanudar un proceso: PID, estado, contador de programa, registros de CPU, planificación, memoria y E/S."},
+{question:"¿Qué es un monitor virtual en el contexto de las máquinas virtuales?",options:["Una herramienta de gestión de recursos compartidos.","Un dispositivo de red utilizado en la virtualización.","El núcleo de un sistema operativo virtual."],correct:0,explanation:"El monitor de máquinas virtuales o hipervisor crea y ejecuta máquinas virtuales, distribuyendo recursos físicos como CPU, memoria, almacenamiento y dispositivos."},
+{question:"En un sistema de tiempo real duro, ¿qué característica es esencial para los algoritmos de planificación?",options:["Tener tiempos límite tolerables.","Ser capaces de ejecutar procesos de larga duración.","Dividir el programa en varios procesos predecibles."],correct:2,explanation:"En tiempo real duro los plazos deben cumplirse. La planificación necesita conocer de antemano el comportamiento y los tiempos de ejecución para garantizar esa predictibilidad."},
+{question:"¿Qué situaciones pueden requerir una decisión de planificación en un sistema operativo?",options:["Solo cuando un proceso se bloquea por esperar una operación de entrada-salida.","Cuando se crea un nuevo proceso, cuando un proceso termina, cuando se bloquea por esperar una operación de E/S o cuando ocurre una interrupción de E/S.","Solo cuando se crea un nuevo proceso y cuando un proceso termina."],correct:1,explanation:"La creación o finalización de procesos, el bloqueo por E/S y las interrupciones de E/S pueden cambiar qué procesos están listos y requerir una nueva decisión del planificador."},
+{question:"¿Cuál es la principal diferencia entre un sistema operativo en tiempo real duro y un sistema en tiempo real suave?",options:["Los sistemas en tiempo real suave no tienen restricción de tiempo para las acciones.","Los sistemas en tiempo real duro permiten la ejecución de múltiples tareas simultáneamente.","Los sistemas en tiempo real duro requieren cumplir estrictamente con tiempos predeterminados sin excepción."],correct:2,explanation:"En tiempo real duro los plazos son obligatorios; incumplirlos puede provocar un fallo grave. En tiempo real suave, un incumplimiento ocasional degrada el servicio, pero no suele ser crítico."},
+{question:"¿Cuál es una desventaja de la arquitectura de microkernel en sistemas operativos?",options:["Permite la multitarea.","Mayor complejidad en el código y sincronización de módulos.","Facilita la implementación de servicios de bajo nivel."],correct:1,explanation:"En un microkernel muchos servicios se ejecutan como procesos separados y se comunican mediante mensajes, lo que añade complejidad y exige sincronización entre módulos."},
+{question:"¿Qué tipo de procesos dependen del código del programa que ejecutan y pueden ser ejecutados con diferentes juegos de datos?",options:["Procesos reutilizables.","Procesos interactuantes.","Procesos comunes."],correct:0,explanation:"Un proceso reutilizable permite ejecutar el mismo código con distintos conjuntos de datos, sin que el programa tenga que modificarse durante la ejecución."},
+{question:"¿Qué función realiza la multitarea cooperativa en un sistema operativo multitarea?",options:["Permite que las tareas en segundo plano reciban tiempo de procesado durante los tiempos muertos.","Procesa múltiples trabajos en lotes simultáneamente.","Asigna tareas específicas a cada procesador en sistemas multiprocesador."],correct:0,explanation:"En la multitarea cooperativa una tarea cede voluntariamente la CPU, por ejemplo al esperar una operación. Ese tiempo puede ser aprovechado por otras tareas."},
+{question:"¿Cuál de las siguientes características no se asoció a la tercera generación de computadoras?",options:["Tiempo compartido.","Procesamiento en serie.","Tiempo real.","Multiprogramación."],correct:1,explanation:"La tercera generación incorporó multiprogramación, tiempo compartido y sistemas de tiempo real. El procesamiento en serie se asocia a la primera generación."},
+{question:"¿Qué caracterizaba a la estructura monolítica en un sistema operativo?",options:["Interfaces bien definidas entre los módulos.","Falta de estructura interna definida y libre llamada entre procedimientos.","Modularización y ocultamiento de la información."],correct:1,explanation:"En la estructura monolítica los procedimientos del núcleo pueden llamarse libremente, sin una separación interna estricta. Esto puede hacer más difícil mantener y depurar el sistema."},
+{question:"¿Cuál es la diferencia fundamental entre la planificación a largo plazo (PLP) en sistemas de procesos por lotes y en sistemas de tiempo compartido?",options:["En sistemas por lotes, la PLP carga programas en memoria, mientras que en sistemas de tiempo compartido decide cuál será su próximo trabajo.","En sistemas por lotes, la PLP decide cuál será el próximo trabajo a ejecutar, mientras que en un sistema de tiempo compartido carga programas.","No hay diferencia entre la PLP en ambos tipos de sistemas."],correct:1,explanation:"En sistemas por lotes, el planificador a largo plazo selecciona qué trabajo de la cola pasa a memoria. En tiempo compartido, normalmente admite los programas que inicia el usuario."}
+];
+
 const architecture2Questions = [
 {question:"¿Cuál de las siguientes afirmaciones es verdadera sobre la memoria ROM? ",options:["Ninguna de las anteriores.","Puede escribirse varias veces.","Borra con luz ultravioleta.","Puede alterarse con electricidad."],correct:0,explanation:"La ROM convencional conserva la información y no se borra mediante luz ultravioleta ni se reprograma eléctricamente como una EPROM o EEPROM."},
 {question:"¿Cuál de las siguientes afirmaciones sobre tiempo de acceso es verdadera?",options:["Representa el tiempo promedio de lectura y escritura.","Se calcula como la diferencia entre escritura y lectura.","Es el tiempo que tarda la CPU en reiniciarse.","Es igual al tiempo de ciclo siempre."],correct:0,explanation:"El tiempo de acceso expresa cuánto tarda la memoria en completar una operación de lectura o escritura; no es el tiempo de reinicio de la CPU ni equivale siempre al tiempo de ciclo."},
@@ -593,7 +641,7 @@ function navigateQuestion(direction){
  $("phase").textContent="TIEMPO PARA RESPONDER";$("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
  draw();setClock(answerSeconds,answerSeconds);
 }
-$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming","tele2");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
+$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","architecture2","programming","tele2","os1");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
 $("previousQuestion").addEventListener("click",()=>navigateQuestion(-1));
 $("nextQuestion").addEventListener("click",()=>navigateQuestion(1));
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
@@ -606,9 +654,16 @@ function chooseQuiz(which){
  document.body.classList.toggle("architecture",which==="architecture");
  document.body.classList.toggle("architecture2",which==="architecture2");
  document.body.classList.toggle("tele2",which==="tele2");
+ document.body.classList.toggle("os1",which==="os1");
  document.body.classList.toggle("programming",which==="programming");
  $("selector").style.display="none";$("quizStage").style.display="flex";$("quizControls").style.display="flex";$("mainTop").style.display="flex";
- if(which==="tele2"){
+ if(which==="os1"){
+  questions=operatingSystems1Questions;
+  document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#8df0a5">/</span> SISTEMAS OPERATIVOS · PARCIAL 1';
+  $("intro").querySelector(".intro-kicker").textContent="SISTEMAS OPERATIVOS · PRIMER PARCIAL";
+  $("intro").querySelector(".intro-title").innerHTML="¡VAMOS CON<br>SISTEMAS OPERATIVOS!";
+  $("intro").querySelector(".intro-subtitle").textContent="¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 18 PREGUNTAS?";
+ }else if(which==="tele2"){
   questions=teleinformatics2Questions;
   document.querySelector(".brand").innerHTML='VIDEO QUIZ <span style="color:#8beaff">/</span> TELEINFORMÁTICA · PARCIAL 2';
   $("intro").querySelector(".intro-kicker").textContent="TELEINFORMÁTICA · SEGUNDO PARCIAL";
