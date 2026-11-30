@@ -492,7 +492,7 @@ function draw(){
  $("nextQuestion").disabled=q>=questions.length-1; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
  $("question").textContent=item.question;
- const questionEl=$("question");questionEl.classList.toggle("long-question",(((document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)));questionEl.classList.toggle("smaller-question",document.body.classList.contains("architecture")&&[5,6,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
+ const questionEl=$("question");questionEl.classList.toggle("long-question",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)));questionEl.classList.toggle("smaller-question",document.body.classList.contains("architecture")&&[5,6,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
  $("answers").innerHTML=item.options.map((v,i)=>'<div class="answer" data-i="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(v)+'</span></div>').join("");
  $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
@@ -500,7 +500,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function setClock(n,total){const pct=(n/total*100);$("seconds").textContent=String(n).padStart(2,"0");$("timer").style.setProperty("--progress",pct+"%");$("progress").style.width=pct+"%";}
 function reveal(){
  phase="reveal"; remaining=revealSeconds; const item=questions[q];
- $("overlay").classList.toggle("long-reveal",document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q));
+ $("overlay").classList.toggle("long-reveal",(document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q))||(document.body.classList.contains("architecture2")&&[0,2,5,7,8,10,12].includes(q)));
  const truth=String(item.options[item.correct]).trim().toLowerCase()==="verdadero";
  sound(truth?"true":"false");
  document.querySelectorAll(".answer").forEach((el,i)=>{if(i===item.correct)el.classList.add("correct",truth?"true-answer":"false-answer");else el.classList.add("dim")});
