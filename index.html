@@ -33,6 +33,8 @@ body.architecture .question.long-question{
  min-height:130px;
  letter-spacing:-.02em;
 }
+body.architecture .question.smaller-question{font-size:clamp(14px,1.65vw,22px);line-height:1.12;padding:clamp(12px,1.8vw,24px)}
+@media(max-width:700px){body.architecture .question.smaller-question{font-size:clamp(14px,3.6vw,19px);line-height:1.12;padding:12px}}
 body.architecture .overlay.long-reveal .overlay-copy{max-width:54%;flex:1;min-width:0}
 body.architecture .overlay.long-reveal p{
  font-size:clamp(12px,1.25vw,16px);
@@ -153,7 +155,7 @@ body.architecture .top .brand span{color:#ff9aa5!important}
   <div class="intro-overlay show" id="intro"><div class="intro-kicker pop-in">TELEINFORMÁTICA · PRIMER PARCIAL</div><div class="intro-title pop-in">¡VAMOS CON<br>TELEINFORMÁTICA!</div><div class="intro-subtitle pop-in">¿PUEDES RESPONDER ESTE PRIMER EXAMEN PARCIAL DE 20 PREGUNTAS?</div><div class="intro-count" id="introCount">COMENZAMOS EN 7 SEGUNDOS</div></div>
   <div class="overlay" id="overlay"><div class="overlay-copy"><strong id="result">¡CORRECTO!</strong><p id="explanation">La respuesta correcta es A · 1897</p></div><img class="genio-reveal" src="genio-quiz.png" alt="Genio, el personaje del quiz"></div>
  </section>
- <div class="controls" id="quizControls" style="display:none"><button id="previousQuestion" disabled>← Anterior</button><button id="nextQuestion">Siguiente →</button><button id="soundToggle" aria-pressed="false">🔇 Activar sonido</button><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
+ <div class="controls" id="quizControls" style="display:none"><button id="returnToSubjects">← Materias</button><button id="previousQuestion" disabled>← Anterior</button><button id="nextQuestion">Siguiente →</button><button id="soundToggle" aria-pressed="false">🔇 Activar sonido</button><button id="pause">Pausar</button><button id="restart">Reproducir desde el inicio</button></div>
 </main>
 <script>
 // Reemplazá este arreglo por las preguntas que me pases.
@@ -433,7 +435,7 @@ function draw(){
  $("nextQuestion").disabled=q>=questions.length-1; $("counter").textContent="PREGUNTA "+String(q+1).padStart(2,"0");
  $("index").textContent=String(q+1).padStart(2,"0")+" / "+String(questions.length).padStart(2,"0");
  $("question").textContent=item.question;
- const questionEl=$("question");questionEl.classList.toggle("long-question",document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
+ const questionEl=$("question");questionEl.classList.toggle("long-question",document.body.classList.contains("architecture")&&[0,5,6,7,9,11,16].includes(q));questionEl.classList.toggle("smaller-question",document.body.classList.contains("architecture")&&[5,6,11,16].includes(q));questionEl.classList.remove("pop-in");void questionEl.offsetWidth;questionEl.classList.add("pop-in");
  $("answers").innerHTML=item.options.map((v,i)=>'<div class="answer" data-i="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHtml(v)+'</span></div>').join("");
  $("overlay").classList.remove("show"); $("phase").textContent="TIEMPO PARA RESPONDER"; $("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
 }
@@ -490,6 +492,7 @@ function navigateQuestion(direction){
  $("phase").textContent="TIEMPO PARA RESPONDER";$("status").textContent="REPRODUCCIÓN AUTOMÁTICA";
  draw();setClock(answerSeconds,answerSeconds);
 }
+$("returnToSubjects").addEventListener("click",()=>{clearInterval(timerId);paused=false;document.body.classList.remove("architecture","programming");$("quizStage").style.display="none";$("quizControls").style.display="none";$("mainTop").style.display="none";$("selector").style.display="block";});
 $("previousQuestion").addEventListener("click",()=>navigateQuestion(-1));
 $("nextQuestion").addEventListener("click",()=>navigateQuestion(1));
 $("pause").addEventListener("click",()=>{if(phase==="end")return;paused=!paused;$("pause").textContent=paused?"Continuar":"Pausar";$("status").textContent=paused?"EN PAUSA":(phase==="intro"?"INTRODUCCIÓN":"REPRODUCCIÓN AUTOMÁTICA");});
